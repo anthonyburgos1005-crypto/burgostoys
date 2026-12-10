@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Burgos Toys</title>
+<meta name="claude:search" content="Catálogo web animado de la juguetería Burgos Toys, con un Mundo Blue y un Mundo Pink. Cada juguete aparece en un estudio fotográfico vivo: lanzadores que mojan la pantalla con agua, hidrogel y burbujas, un sable doble que gira al arrastrarlo, carros lanza hidrogel y una colección de muñecas bebé. Estilo de vitrina de juguetería con colores intensos y formas redondeadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a toy shop window for children and their parents, bright but uncluttered
+   IDEA   a lit photo studio behind shop glass; the toys fire at the glass and it gets wet (water, gel, bubbles, mist)
+   PICTURE each toy cut out on its own studio sweep; particles leave the muzzles and land on a full-screen glass layer
+   COLOUR Blue world: logo cobalt ground, white ink, sunflower accent. Pink world: blush ground, plum ink, hot pink accent
+   TYPE   Fredoka (rounded, like the logo) + Nunito
+   LAYOUT hero = name + controls left, studio right; then one wide studio per toy, alternating; phone stacks title, picture, controls */
+:root{--r:34px}
+body[data-world=blue]{color-scheme:dark;--bg:#0f2fa3;--bg2:#0a2380;--panel:#163bbd;--ink:#fff;--soft:#c9d6ff;--acc:#ffc61a;--acc-ink:#1b1300;--line:rgba(255,255,255,.16);--st1:#4a7cff;--st2:#1638b4}
+body[data-world=pink]{color-scheme:light;--bg:#ffd9e8;--bg2:#ffc3dc;--panel:#fff0f6;--ink:#4a0b31;--soft:#7d3a62;--acc:#ff2e83;--acc-ink:#fff;--line:rgba(74,11,49,.14);--st1:#fffafc;--st2:#ffc4dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;transition:background-color .5s}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+body[data-world=blue] .only-pink,body[data-world=pink] .only-blue{display:none!important}
+
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.logo img{height:40px;width:auto}
+.switch{margin-left:auto;display:flex;background:var(--bg2);border-radius:999px;padding:4px;gap:4px}
+.switch button{border:0;background:none;min-height:44px;padding:0 20px;border-radius:999px;font:600 17px Fredoka,sans-serif;display:flex;align-items:center;gap:8px}
+.switch button i{width:14px;height:14px;border-radius:50%;display:block}
+.switch [data-w=blue] i{background:#3a6bff;box-shadow:0 0 0 2px #fff}
+.switch [data-w=pink] i{background:#ff5fa2;box-shadow:0 0 0 2px #fff}
+.switch button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.snd{border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;display:flex;gap:8px;align-items:center}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(52px,8vw,104px);font-weight:700}
+.hero h1 span{display:block;font-size:.42em;font-weight:600;color:var(--soft);letter-spacing:0;margin-bottom:10px}
+.lead{font-size:19px;color:var(--soft);max-width:30em;margin:18px 0 26px}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,40px)}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px}
+.chips button:hover{border-color:var(--acc)}
+.name{font:700 clamp(26px,2.6vw,34px)/1.1 Fredoka,sans-serif;margin:0 0 6px}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--bg2);padding:5px;border-radius:22px}
+.seg button,.btn{border:0;min-height:46px;padding:0 18px;border-radius:18px;background:none;font:600 16px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:9px;transition:transform .15s;user-select:none;-webkit-user-select:none}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.seg svg,.btn svg{width:18px;height:18px;flex:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* studio sweep: every cut-out toy stands on one */
+.studio{position:relative;border-radius:var(--r);background:radial-gradient(110% 85% at 50% 32%,var(--st1),var(--st2) 72%);display:grid;place-items:center;padding:7% 6% 9%;isolation:isolate}
+.studio.light{--st1:#ffffff;--st2:#c3d3ff}
+body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
+.studio::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;border-radius:0 0 var(--r) var(--r);background:linear-gradient(transparent,rgba(0,0,0,.07));z-index:-1}
+.floor{position:absolute;left:14%;right:14%;bottom:6%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.38),transparent);z-index:0;animation:shadow 6s ease-in-out infinite}
+.pwrap{position:relative;z-index:1;width:100%;animation:bob 6s ease-in-out infinite}
+.pwrap img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.pwrap canvas.shine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.kickw{position:relative}
+.kick{animation:kick .16s ease-out}
+.tap{cursor:pointer;touch-action:manipulation}
+
+.prod .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.prod.flip .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.prod.flip .stage{order:-1}
+.stage{position:relative}
+.frame{margin:0;border-radius:var(--r);overflow:hidden;background:var(--panel);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px var(--line)}
+.frame img{width:100%;height:auto}
+.stage .fx{inset:-12% -12% -12% -12%}
+.prod:nth-of-type(even){background:var(--bg2)}
+.info h2{font-size:clamp(34px,4.2vw,52px);font-weight:700}
+.info p{color:var(--soft);margin:14px 0 18px;max-width:34em}
+.feat{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.feat li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 13px;font-weight:700;font-size:15px}
+.dots{display:flex;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:15px;color:var(--soft)}
+.dots i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+
+/* sword-axe: studio photo + real video side by side */
+.duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:center}
+.reel{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:560/752;background:#000;box-shadow:0 0 0 4px #fff,0 24px 50px -18px rgba(0,0,0,.6);transform:rotate(2.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reel .live{background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 12px 5px 24px;font:600 13px Fredoka,sans-serif;position:relative}
+.reel .live::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#ff3b5c;animation:blink 1.2s infinite}
+.vsnd{border:0;background:#fff;color:#111;border-radius:999px;min-height:40px;padding:0 12px;font:700 13px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.vsnd svg{width:16px;height:16px}
+.vsnd[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:10px}.reel{border-radius:18px}.reel .live{display:none}}
+
+.ctag{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border-radius:999px;padding:4px 10px 4px 6px;font:600 13px Fredoka,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ctag i{width:14px;height:14px;border-radius:50%}
+.duo>[data-axe]{transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .35s}
+.duo>.studio.pick{box-shadow:0 0 0 4px #2f7bff,0 0 30px rgba(47,123,255,.6)}
+.duo>.reel.pick{box-shadow:0 0 0 4px #e8213a,0 0 30px rgba(232,33,58,.6);transform:rotate(2.5deg) scale(1.03)}
+
+/* tank arena: night stage, spotlight, perspective floor, glowing turntable in the chosen colour */
+.arena{--glow:#2fb8ff;position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:linear-gradient(#0c1d63,#050b2e 62%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -20px rgba(0,0,0,.6);transition:--glow .4s}
+.arena .spot{position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 40%,color-mix(in srgb,var(--glow) 38%,transparent),transparent 70%);transition:background .5s}
+.arena .grid{position:absolute;left:-30%;right:-30%;bottom:-8%;height:52%;background-image:linear-gradient(rgba(140,180,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.16) 1px,transparent 1px);background-size:46px 46px;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%);animation:roll 1.4s linear infinite}
+.arena .disc{position:absolute;left:14%;right:14%;bottom:9%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,.25) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 80%,#fff),0 0 26px 6px color-mix(in srgb,var(--glow) 65%,transparent),inset 0 0 30px color-mix(in srgb,var(--glow) 40%,transparent);transition:box-shadow .5s}
+.carbox{position:absolute;left:8%;right:8%;bottom:12%;aspect-ratio:1422/1016;animation:idle 1.6s ease-in-out infinite}
+.carbox img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s,transform .5s cubic-bezier(.2,1.3,.4,1),filter .35s;filter:brightness(1.08) drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 16px color-mix(in srgb,var(--glow) 55%,transparent))}
+.arena .tag{position:absolute;left:5%;top:5%;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 14px 6px 30px;font:600 15px Fredoka,sans-serif}
+.arena .tag::before{content:"";position:absolute;left:11px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+.carbox.kick{animation:kick .16s ease-out}
+
+/* order picker + WhatsApp cart */
+.order{display:grid;gap:12px;margin-top:20px;padding:16px;border-radius:22px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.order .lbl{font:600 14px Fredoka,sans-serif;color:var(--soft);margin:0 0 -4px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{border:0;min-height:44px;padding:0 16px 0 10px;border-radius:999px;background:var(--bg2);font:600 15px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:8px;box-shadow:inset 0 0 0 2px transparent}
+.opt button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.opt button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qty{display:inline-flex;align-items:center;background:var(--bg2);border-radius:18px}
+.qty button{border:0;background:none;width:44px;height:46px;font:700 22px Fredoka,sans-serif}
+.qty output{min-width:28px;text-align:center;font:700 18px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.btn.wa,.fab{background:#25d366;color:#05301a;box-shadow:0 4px 0 #128c3e}
+.btn.wa:active{box-shadow:0 1px 0 #128c3e}
+.btn.wa.done{background:#fff;color:#0d7a35}
+.fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:45;border:0;border-radius:999px;min-height:56px;padding:0 20px 0 16px;font:700 17px Fredoka,sans-serif;display:flex;align-items:center;gap:10px}
+.fab svg,.btn.wa svg{width:22px;height:22px}
+.fab b{background:#05301a;color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+.fab.bump{animation:squish .6s cubic-bezier(.3,1.6,.5,1)}
+.cart{border:0;padding:0;border-radius:28px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:#1a1530;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.cart::backdrop{background:rgba(8,12,40,.55);backdrop-filter:blur(3px)}
+.cart form{display:grid;gap:14px;padding:22px}
+.cart h3{font-size:28px;display:flex;justify-content:space-between;align-items:center}
+.cart .x{border:0;background:#f1eff8;border-radius:50%;width:44px;height:44px;font-size:22px}
+.cart ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cart li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:#f6f4fb;border-radius:16px;padding:10px 10px 10px 14px}
+.cart li small{display:block;color:#6a6585;font-size:14px}
+.cart li .qty{background:#fff}
+.cart li .rm{border:0;background:none;color:#b3264a;font-weight:800;min-height:44px;padding:0 6px}
+.cart .empty{color:#6a6585;margin:0}
+.cart label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.cart input,.cart textarea{font:inherit;border:2px solid #e3e0ee;border-radius:14px;padding:10px 12px;background:#fff;color:inherit}
+.cart input:focus,.cart textarea:focus{outline:none;border-color:#25d366}
+.cart .send{justify-content:center;text-decoration:none;min-height:54px;font-size:18px}
+.cart .fine{margin:0;color:#6a6585;font-size:13px;text-align:center}
+.wa-foot{color:inherit;font-weight:800}
+
+/* spinner room (unchanged) */
+.dark{background:#070d24;color:#fff;--soft:#b9c6ef;--panel:#111b3f;--line:rgba(255,255,255,.14);--bg2:#0d1636}
+.dark .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.room{position:relative;aspect-ratio:1/1;max-height:760px;width:100%;touch-action:none;cursor:grab;border-radius:50%;background:radial-gradient(circle at 50% 50%,#13306e 0,#0a1a45 38%,#070d24 70%)}
+.room:active{cursor:grabbing}
+.spin,.trail{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;will-change:transform}
+.spin img,.trail img{width:100%;height:100%;position:relative;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.trail{opacity:.22}
+.trail+.trail{opacity:.1}
+.axis{position:absolute;inset:0;transform:rotate(33deg)}
+.blade{position:absolute;left:47.6%;width:4.8%;height:92%;border-radius:999px;background:linear-gradient(90deg,#3fd7ff,#eaffff 40%,#fff 50%,#eaffff 60%,#3fd7ff);box-shadow:0 0 10px #46e0ff,0 0 34px #1aa3ff,0 0 70px rgba(40,120,255,.7);transition:height .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.blade.t{bottom:96%}
+.blade.b{top:96%}
+.room.off .blade{height:0;opacity:0}
+.hint{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-weight:700;font-size:14px;color:#b9c6ef;pointer-events:none}
+.speed{font:700 clamp(40px,5vw,64px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+
+.rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rings path{fill:none;stroke-linecap:round}
+.squish{animation:squish .7s cubic-bezier(.3,1.6,.5,1)}
+
+/* dolls */
+.dolls-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:clamp(20px,3vw,36px)}
+.dolls-head h2{font-size:clamp(38px,5vw,64px)}
+.dolls-head p{margin:0;color:var(--soft);max-width:30em}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer p{margin:0;color:var(--soft)}
+
+#glass{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.wipe{position:fixed;inset:0;z-index:50;pointer-events:none;clip-path:circle(0 at 50% 0);transition:clip-path .75s cubic-bezier(.7,0,.3,1)}
+
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes shadow{50%{transform:scale(.86);opacity:.75}}
+@keyframes idle{25%{transform:translateY(-2px) rotate(-.4deg)}75%{transform:translateY(1px) rotate(.3deg)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes roll{to{background-position:0 46px}}
+@keyframes kick{35%{transform:translateX(-14px) rotate(-1.5deg)}}
+@keyframes squish{0%{transform:scale(1)}25%{transform:scale(1.07,.88)}55%{transform:scale(.95,1.06)}80%{transform:scale(1.02,.98)}100%{transform:scale(1)}}
+
+@media(max-width:900px){
+  .hero .wrap,.prod .wrap,.prod.flip .wrap,.dark .wrap{grid-template-columns:minmax(0,1fr)}
+  .prod.flip .stage{order:0}
+  .hero .wrap{gap:18px}
+  .hero .wrap>div:first-child{display:contents}
+  .hero h1{order:1}.hero .studio{order:2}.hero .lead{order:3;margin:0}.hero .pinfo{order:3}.hero .ctrl{order:4}.hero .chips{order:5;margin-top:0}
+  .room{max-width:560px;margin:0 auto}
+}
+@media(max-width:600px){
+  .top{gap:10px}.logo img{height:32px}
+  .switch{margin-left:0;order:3;width:100%}.switch button{flex:1;justify-content:center}
+  .snd{margin-left:auto}
+  .lead{font-size:17px}
+  .fab{min-height:50px;font-size:15px;padding:0 14px 0 12px}
+  footer{padding-bottom:96px}
+  :root{--r:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body data-world="blue">
+
+<header class="top">
+  <a class="logo" href="#blue" aria-label="Burgos Toys, inicio"><img src="img/logo.png" alt="Burgos Toys" width="1070" height="473"></a>
+  <nav class="switch" aria-label="Elegir mundo">
+    <button data-w="blue" aria-pressed="true"><i></i>Blue</button>
+    <button data-w="pink" aria-pressed="false"><i></i>Pink</button>
+  </nav>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Sonido</button>
+</header>
+
+<!-- ============ BLUE HERO ============ -->
+<section class="band hero only-blue" id="h-blue" data-fx="blaster">
+  <canvas class="fx"></canvas>
+  <div class="wrap">
+    <div>
+      <h1><span>Burgos Toys presenta</span>Mundo Blue</h1>
+      <p class="lead">Lanzador M416 3 en 1: dispara hidrogel, agua y burbujas. Elige qué sale del cañón y mira cómo moja tu pantalla.</p>
+      <div class="ctrl">
+        <div class="seg" role="group" aria-label="Qué dispara el lanzador M416">
+          <button data-mode="gel" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#3aa0ff"/><circle cx="7.5" cy="7.5" r="2.2" fill="#fff" opacity=".8"/></svg>Hidrogel</button>
+          <button data-mode="agua" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 2c3 4.5 6 7.6 6 10.6A6 6 0 0 1 4 12.6C4 9.6 7 6.5 10 2z" fill="#6fd3ff"/></svg>Agua</button>
+          <button data-mode="burbujas" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="#e6a8ff" stroke-width="1.8"><circle cx="8" cy="11" r="5.5"/><circle cx="15" cy="5.5" r="3"/></svg>Burbujas</button>
+        </div>
+        <button class="btn" data-burst="blaster"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 1 3 12h6l-1 7 8-11h-6z"/></svg>Ráfaga</button>
+      </div>
+      <ul class="feat" style="margin-top:22px"><li>Hidrogel, agua y burbujas</li><li>Tambor de gran capacidad</li><li>Batería recargable y cable USB</li><li>Bolsa de hidrogel</li></ul>
+      <div class="chips" aria-label="Juguetes del Mundo Blue">
+        <button data-go="p-gatling">Gatling de agua</button><button data-go="p-axe">Espada hacha</button><button data-go="p-spin">Sable giratorio</button><button data-go="p-tank">Carro lanza hidrogel</button><button data-go="p-ball">Pelota giratoria</button><button data-go="p-squish">Kit squishy</button>
+      </div>
+    </div>
+    <div class="studio">
+      <span class="floor"></span>
+      <div class="pwrap"><div class="kickw" id="gunKick"><img id="im-gun" src="img/gun-m416.webp" alt="Lanzador M416 3 en 1 color arena con mira y tambor negro" width="1301" height="1093"><canvas class="shine" data-for="im-gun"></canvas></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PINK HERO: Maymay Baby ============ -->
+<section class="band hero only-pink" id="h-pink" data-fx="pinkhero">
+  <canvas class="fx"></canvas>
+  <div class="wrap">
+    <div>
+      <h1><span>Burgos Toys presenta</span>Mundo Pink</h1>
+      <div class="pinfo">
+        <p class="name">Muñeca bebé Maymay Baby</p>
+        <p class="lead" style="margin-top:6px">Bebé de rostro dulce con vestido rosado de encaje, gorrito con vuelos, chupón y biberón. Viene en su cuna de exhibición. Para mayores de 3 años.</p>
+      </div>
+      <div class="ctrl">
+        <button class="btn" data-burst="pinkhero"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.2 6.3L19 10l-6.8 2.7L10 19l-2.2-6.3L1 10l6.8-2.7z"/></svg>Llenar de brillos</button>
+        <button class="btn ghost" data-go="p-dolls">Ver todas las muñecas</button>
+      </div>
+      <div class="chips"><button data-go="p-dolls">Bebé con muda de ropa</button><button data-go="p-stroller">Coche con muñeca</button><button data-go="p-squish">Kit squishy</button><button data-go="p-ball">Pelota giratoria</button></div>
+    </div>
+    <div class="studio">
+      <span class="floor"></span>
+      <div class="pwrap tap" id="pinkTap"><img id="im-maymay" src="img/doll-maymay.webp" alt="Muñeca bebé Maymay Baby en su caja rosada con chupón y biberón" width="1523" height="1050"><canvas class="shine" data-for="im-maymay"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- gatling -->
+<article class="band prod only-blue" id="p-gatling">
+  <div class="wrap">
+    <div class="info">
+      <h2>Gatling de agua M416</h2>
+      <p>Cañón rotativo transparente con asa superior y empuñadura curva. Llénalo y lanza chorros de agua en el patio, la piscina o la playa.</p>
+      <ul class="feat"><li>Cañón múltiple giratorio</li><li>Cuerpo transparente</li><li>Asa de transporte</li></ul>
+      <div class="ctrl"><button class="btn" data-hold="gatling"><svg viewBox="0 0 20 20"><path d="M10 2c3 4.5 6 7.6 6 10.6A6 6 0 0 1 4 12.6C4 9.6 7 6.5 10 2z" fill="currentColor"/></svg>Mantén para mojar</button></div>
+    </div>
+    <div class="stage" data-fx="gatling"><canvas class="fx"></canvas><figure class="frame tilt"><img id="im-gatling" src="img/water-gatling.jpg" alt="Pistola gatling de agua M416 azul transparente lanzando un chorro de agua" width="1779" height="1800" loading="lazy"></figure></div>
+  </div>
+</article>
+
+<!-- sword axe -->
+<article class="band prod flip only-blue" id="p-axe">
+  <div class="wrap">
+    <div class="info">
+      <h2>Espada hacha 2 en 1</h2>
+      <p>Se transforma de hacha a espada. Lanza spray de agua desde la hoja y trae efectos de sonido. Viene en negro con azul (foto) y negro con rojo (video). Para mayores de 8 años.</p>
+      <ul class="feat"><li>Forma hacha y forma espada</li><li>Azul o rojo</li><li>Spray de agua</li><li>Efectos de sonido</li><li>8+</li></ul>
+      <div class="ctrl"><button class="btn" data-burst="axe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16c2-6 6-10 12-12M7 6h.01M12 14h.01M15 9h.01"/></svg>Lanzar spray</button></div>
+    </div>
+    <div class="stage" data-fx="axe"><canvas class="fx"></canvas>
+      <div class="duo">
+      <div class="studio light" data-axe="Azul"><span class="ctag"><i style="background:#2f7bff"></i>Azul</span><span class="floor"></span><div class="pwrap tilt" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 100%);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 100%)"><img id="im-axe" src="img/axe-cut.webp" alt="Espada hacha 2 en 1 negra con detalles azules junto a su caja" width="1498" height="1500" loading="lazy"><canvas class="shine" data-for="im-axe"></canvas></div></div>
+      <figure class="reel" data-axe="Rojo"><span class="ctag"><i style="background:#e8213a"></i>Rojo</span>
+        <video id="axeVid" src="vid/espada-hacha.mp4" muted loop playsinline preload="metadata" aria-label="Video real de la espada hacha en forma de espada"></video>
+        <figcaption><span class="live">Video real</span><button type="button" class="vsnd" id="axeSnd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Sonido</button></figcaption>
+      </figure>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- spinner room -->
+<section class="band dark only-blue" id="p-spin">
+  <div class="wrap">
+    <div class="info">
+      <h2>Sable doble giratorio</h2>
+      <p>Dos hojas de luz unidas por un anillo central que gira como un spinner antiestrés. Color azul degradado, recargable, incluye cable de carga.</p>
+      <p class="speed" id="rpm" aria-live="off">0 rpm</p>
+      <p class="note" style="margin:0 0 18px">Arrastra el sable en círculos para hacerlo girar.</p>
+      <div class="ctrl">
+        <button class="btn" id="spinGo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v3.5h-3.5"/></svg>Girar fuerte</button>
+        <button class="btn ghost" id="bladeT" aria-pressed="true">Apagar hojas</button>
+      </div>
+    </div>
+    <div class="room" id="room" data-fx="spin" aria-label="Sable doble giratorio, arrástralo para girarlo" role="img">
+      <canvas class="fx"></canvas>
+      <div class="hint">Arrastra para girar</div>
+    </div>
+  </div>
+</section>
+
+<!-- tank -->
+<article class="band prod only-blue" id="p-tank">
+  <div class="wrap">
+    <div class="info">
+      <h2>Carro lanza hidrogel a control remoto</h2>
+      <p>Carro de combate azul con torreta giratoria de cañón múltiple que lanza bolitas de hidrogel, y luces LED que brillan mientras dispara.</p>
+      <ul class="feat"><li>Incluye control remoto</li><li>Lanza hidrogel</li><li>Luces LED azules</li><li>Modelo ST-08</li></ul>
+      <div class="ctrl" style="margin-bottom:18px"><button class="btn ghost" data-burst="tank"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="currentColor"/></svg>Disparar</button></div>
+    </div>
+    <div class="stage" data-fx="tank"><canvas class="fx"></canvas>
+      <div class="arena" id="arena">
+        <span class="spot"></span><span class="grid"></span><span class="disc"></span>
+        <div class="carbox" id="im-car">
+          <img src="img/car-blue.webp" alt="Carro lanza hidrogel azul y negro modelo ST-08 con torreta de cañón múltiple y luces LED" width="1422" height="1016">
+        </div>
+        <span class="tag" id="carTag">Luces LED</span>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<!-- dolls (pink) -->
+<section class="band only-pink" id="p-dolls" style="padding-bottom:0">
+  <div class="wrap dolls-head"><h2>Colección de muñecas</h2><p>Bebés para cuidar, vestir y pasear. Toca cada foto para llenarla de brillos.</p></div>
+</section>
+<article class="band prod only-pink" id="p-outfit" style="background:transparent">
+  <div class="wrap">
+    <div class="info">
+      <h2>Bebé con muda de ropa</h2>
+      <p>Bebé de rasgos realistas con gorro de terciopelo, vestido floreado con tul y un segundo conjunto para cambiarla. Desde 18 meses.</p>
+      <ul class="feat"><li>Ropa extra incluida</li><li>Gorro de terciopelo</li><li>Vestido con tul</li><li>18 meses+</li></ul>
+    </div>
+    <div class="stage" data-fx="outfit"><canvas class="fx"></canvas>
+      <div class="studio light"><span class="floor"></span><div class="pwrap tap tilt"><img id="im-outfit" src="img/doll-outfit.webp" alt="Muñeca bebé con gorro beige, vestido floreado y ropa extra en su caja" width="1493" height="1007" loading="lazy"><canvas class="shine" data-for="im-outfit"></canvas></div></div>
+    </div>
+  </div>
+</article>
+<article class="band prod flip only-pink" id="p-stroller">
+  <div class="wrap">
+    <div class="info">
+      <h2>Coche paseador con muñeca</h2>
+      <p>Coche de paseo rosado y celeste con capota estampada, y una muñeca bebé con vincha de lazo y enterizo de unicornio. Para mayores de 3 años.</p>
+      <ul class="feat"><li>Muñeca incluida</li><li>Capota estampada</li><li>Ruedas grandes</li><li>3+</li></ul>
+    </div>
+    <div class="stage" data-fx="stroller"><canvas class="fx"></canvas>
+      <div class="studio light" style="padding:5% 14% 8%"><span class="floor"></span><div class="pwrap tap tilt" style="width:min(100%,420px,42vh)"><img id="im-stroller" src="img/doll-stroller.webp" alt="Coche de paseo de juguete con muñeca bebé, en su empaque" width="973" height="1701" loading="lazy"></div></div>
+    </div>
+  </div>
+</article>
+
+<!-- ball: both worlds -->
+<article class="band prod flip" id="p-ball">
+  <div class="wrap">
+    <div class="info">
+      <h2>Pelota giratoria antiestrés</h2>
+      <p>Presiona el botón superior y gira sobre su eje. Sus piezas encajan como rompecabezas. Se vende en exhibidor de 24 unidades. Para mayores de 3 años.</p>
+      <div class="ctrl"><button class="btn" id="ballGo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v3.5h-3.5"/></svg>Hacerla girar</button></div>
+    </div>
+    <div class="stage" data-fx="ball"><canvas class="fx"></canvas><figure class="frame tilt" style="position:relative"><img id="im-ball" src="img/spinning-ball.jpg" alt="Pelota giratoria naranja con piezas amarillas girando, y exhibidor de 24 pelotas de colores" width="1800" height="1712" loading="lazy">
+      <svg class="rings" viewBox="0 0 1800 1712" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#7fe8ff" stop-opacity=".15"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#7fe8ff" stop-opacity=".15"/></linearGradient></defs><g id="ringG" transform="rotate(-8 477 1010)"></g></svg></figure></div>
+  </div>
+</article>
+
+<!-- squishy: both worlds -->
+<article class="band prod" id="p-squish">
+  <div class="wrap">
+    <div class="info">
+      <h2>Kit squishy de 8 piezas</h2>
+      <p>Set sensorial con fresa, mochi, ajolote, unicornio, cubos y esfera con brillos. Suaves, relajantes y antiestrés. Aprieta la foto y suelta burbujas por toda la pantalla.</p>
+      <ul class="feat"><li>8 piezas</li><li>Suave y blandito</li><li>Antiestrés</li><li>3+</li></ul>
+      <p class="note">Contiene piezas pequeñas: no apto para menores de 3 años.</p>
+    </div>
+    <div class="stage" data-fx="squish"><canvas class="fx"></canvas><figure class="frame"><img class="tap" id="im-squish" src="img/squishy-kit.jpg" alt="Kit squishy de 8 piezas con caja" width="1800" height="1327" loading="lazy"></figure></div>
+  </div>
+</article>
+
+<footer class="band">
+  <div class="wrap">
+    <img src="img/logo.png" alt="Burgos Toys" width="1070" height="473" style="height:56px;width:auto;background:#fff;border-radius:16px;padding:6px 14px">
+    <p>Catálogo 2026. Pide por WhatsApp al <a class="wa-foot" href="https://wa.me/51961065539" target="_blank" rel="noopener">961 065 539</a> y te confirmamos precio y stock.</p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.3-1.6-2.9-2.9l1-1-1-2z" fill="currentColor" stroke="none"/></svg>Mi pedido <b id="fabN">0</b></button>
+<dialog class="cart" id="cart" aria-labelledby="cartT">
+  <form method="dialog">
+    <h3 id="cartT">Tu pedido <button class="x" value="close" aria-label="Cerrar">×</button></h3>
+    <ul id="cartList"></ul>
+    <p class="empty" id="cartEmpty">Aún no agregas juguetes. Elige uno en el catálogo y toca <b>Agregar al pedido</b>.</p>
+    <label>Tu nombre<input id="oName" autocomplete="name" placeholder="Ej. Ana"></label>
+    <label>¿Dónde lo recibes?<input id="oPlace" autocomplete="address-level2" placeholder="Distrito o ciudad"></label>
+    <label>Nota (opcional)<textarea id="oNote" rows="2" placeholder="Ej. es para regalo"></textarea></label>
+    <a class="btn wa send" id="send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l2-6a9 9 0 1 1 4 4z" opacity=".25"/><path d="M3 12l18-8-6 17-3-7z"/></svg>Enviar pedido por WhatsApp</a>
+    <p class="fine">Se abre WhatsApp con tu pedido escrito, listo para enviar al 961 065 539. Te confirmamos precio y stock.</p>
+  </form>
+</dialog>
+<canvas id="glass" aria-hidden="true"></canvas>
+<div class="wipe" id="wipe"></div>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+
+/* ---------- sound (off until the visitor turns it on) ---------- */
+let ac = null, soundOn = false;
+const snd = $('#snd');
+snd.addEventListener('click', () => {
+  soundOn = !soundOn; snd.setAttribute('aria-pressed', soundOn);
+  if (soundOn && !ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { soundOn = false; } }
+});
+function tone(type, f0, f1, dur, vol) {
+  if (!soundOn || !ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+function noise(dur, freq, vol) {
+  if (!soundOn || !ac) return;
+  const b = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .8; g.gain.value = vol;
+  s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start();
+}
+const sfx = {
+  pew: () => tone('square', 900, 180, .09, .04),
+  pop: () => tone('sine', 500 + Math.random() * 400, 1400, .07, .08),
+  splash: () => noise(.5, 1500, .6),
+  whoosh: () => noise(.6, 700, .7),
+  chime: () => [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => tone('triangle', f, f * 1.01, .4, .05), i * 70)),
+};
+
+/* ---------- sprites ---------- */
+const DPR = Math.min(2, devicePixelRatio || 1);
+function sprite(size, draw) { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return c; }
+const gel = (hue) => sprite(64, (x, s) => {
+  const g = x.createRadialGradient(s * .38, s * .36, s * .04, s * .5, s * .5, s * .5);
+  g.addColorStop(0, '#fff'); g.addColorStop(.25, `hsl(${hue} 100% 75%)`); g.addColorStop(.8, `hsl(${hue} 95% 48%)`); g.addColorStop(1, `hsla(${hue} 95% 35% / .9)`);
+  x.fillStyle = g; x.beginPath(); x.arc(s / 2, s / 2, s / 2 - 1, 0, 7); x.fill();
+});
+const SP = {
+  gelBlue: gel(205), gelCyan: gel(188),
+  bubble: sprite(128, (x, s) => {
+    const r = s / 2 - 3;
+    const fill = x.createRadialGradient(s / 2, s / 2, r * .6, s / 2, s / 2, r);
+    fill.addColorStop(0, 'rgba(255,255,255,0.02)'); fill.addColorStop(1, 'rgba(255,255,255,0.22)');
+    x.fillStyle = fill; x.beginPath(); x.arc(s / 2, s / 2, r, 0, 7); x.fill();
+    const ring = x.createConicGradient ? x.createConicGradient(0, s / 2, s / 2) : x.createLinearGradient(0, 0, s, s);
+    ['#ff9de2', '#9fd8ff', '#b7ffcf', '#fff3a6', '#e0a8ff', '#ff9de2'].forEach((c, i, a) => ring.addColorStop(i / (a.length - 1), c));
+    x.strokeStyle = ring; x.lineWidth = 3; x.globalAlpha = .9; x.beginPath(); x.arc(s / 2, s / 2, r, 0, 7); x.stroke();
+    x.globalAlpha = .85; x.strokeStyle = '#fff'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.arc(s / 2, s / 2, r * .7, 3.6, 4.3); x.stroke();
+  }),
+  mist: sprite(64, (x, s) => { const g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(240,250,255,.6)'); g.addColorStop(1, 'rgba(240,250,255,0)'); x.fillStyle = g; x.fillRect(0, 0, s, s); }),
+  // a drop of water stuck to glass: clear body, dark lower rim, bright highlight
+  bead: sprite(96, (x, s) => {
+    const c = s / 2, r = s / 2 - 2;
+    const body = x.createRadialGradient(c, c - r * .25, r * .1, c, c, r);
+    body.addColorStop(0, 'rgba(255,255,255,.05)'); body.addColorStop(.75, 'rgba(190,225,255,.16)'); body.addColorStop(1, 'rgba(120,170,230,.42)');
+    x.fillStyle = body; x.beginPath(); x.arc(c, c, r, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(10,40,90,.45)'; x.lineWidth = s * .05; x.beginPath(); x.arc(c, c, r - s * .03, .25, Math.PI - .25); x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = s * .035; x.beginPath(); x.arc(c, c, r * .72, .5, Math.PI - .5); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.95)'; x.beginPath(); x.ellipse(c - r * .35, c - r * .4, r * .2, r * .12, -.6, 0, 7); x.fill();
+  }),
+  star: sprite(64, (x, s) => {
+    const c = s / 2; const g = x.createRadialGradient(c, c, 0, c, c, c); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,220,240,.8)'); g.addColorStop(1, 'rgba(255,150,200,0)');
+    x.fillStyle = g; x.beginPath();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? c * .18 : c; x.lineTo(c + Math.cos(a) * rr, c + Math.sin(a) * rr); }
+    x.closePath(); x.fill();
+  }),
+};
+
+/* ---------- the glass: a full-screen layer that gets wet ---------- */
+const glass = (() => {
+  const cv = $('#glass'), ctx = cv.getContext('2d');
+  let W = 0, H = 0; const beads = [], fly = [];
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); };
+  addEventListener('resize', size); size();
+  const bead = (x, y, r) => { if (beads.length > 260) beads.shift(); beads.push({ x, y, r, age: 0, stick: rnd(.3, 1.6), life: rnd(5, 9), vy: 0 }); };
+  let dirty = false;
+  return {
+    // water fired at the screen: fast streaks that turn into drops where they land
+    jet(x, y, a, n, spread = .9, power = 1) {
+      if (reduce) n = Math.min(n, 25);
+      // every streak lands somewhere on the screen: the whole glass gets wet, nearest the muzzle first
+      for (let i = 0; i < n; i++) {
+        const near = Math.random() < .3, tx = near ? x + gauss() * W * .3 : rnd(-.02, 1.02) * W, ty = near ? y + gauss() * H * .3 : rnd(-.02, 1.02) * H;
+        const t = rnd(.1, .22) + Math.hypot(tx - x, ty - y) / Math.hypot(W, H) * rnd(.15, .35) * (2 - power);
+        fly.push({ k: 'jet', x, y, vx: (tx - x) / t, vy: (ty - y) / t, age: 0, hit: t, r: rnd(2.5, 6) });
+      }
+      fly.push({ k: 'flash', x, y, age: 0, life: .45, r: 60 });
+    },
+    bead,
+    splat(x, y, R, spr) {
+      fly.push({ k: 'splat', x, y, r: R, age: 0, life: 2.6, spr, vy: 0 });
+      for (let j = 0; j < 8; j++) { const a = Math.random() * 6.28, d = R * rnd(1, 2.2); fly.push({ k: 'drip', x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * .8, r: R * rnd(.1, .22), age: 0, life: rnd(1.6, 2.6), spr, vy: rnd(5, 30) }); }
+      sfx.pop();
+    },
+    gel(x, y, spr, s = 1) { fly.push({ k: 'gfly', x0: x, y0: y, x, y, tx: rnd(.04, .96) * W, ty: rnd(.08, .92) * H, age: 0, hit: rnd(.32, .6), r: rnd(16, 32) * s * Math.max(.5, Math.min(1, W / 1000)), spr }); },
+    bubble(x, y, s = 1) { s *= Math.max(.55, Math.min(1, W / 1000)); fly.push({ k: 'bub', x, y, vx: rnd(-160, 260) * s, vy: rnd(-260, -60) * s, r: rnd(16, 56) * s, age: 0, life: rnd(2.5, 6), ph: Math.random() * 6 }); },
+    mist(x, y) {
+      for (let i = 0; i < 14; i++) fly.push({ k: 'fog', x: x + rnd(-60, 60), y: y + rnd(-40, 40), vx: rnd(-120, 220), vy: rnd(-160, 60), r: rnd(40, 90), age: 0, life: rnd(1.8, 3) });
+      for (let i = 0; i < 70; i++) { const a = rnd(0, 6.28), d = Math.pow(Math.random(), .6) * Math.min(W, H) * .6; bead(x + Math.cos(a) * d, y + Math.sin(a) * d, rnd(1.2, 4.5)); }
+    },
+    clear() { beads.length = 0; fly.length = 0; },
+    twinkleAt(x, y) { fly.push({ k: 'tw', x, y, r: rnd(10, 26), age: 0, life: rnd(.6, 1.2), rot: Math.random() }); },
+    step(dt) {
+      if (!beads.length && !fly.length) { if (dirty) { ctx.clearRect(0, 0, cv.width, cv.height); dirty = false; } return; }
+      dirty = true;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+      for (let i = beads.length - 1; i >= 0; i--) {
+        const b = beads[i]; b.age += dt;
+        if (b.age > b.life || b.y > H + 40) { beads.splice(i, 1); continue; }
+        if (b.age > b.stick && b.r > 5) { b.vy = Math.min(b.vy + dt * b.r * 6, b.r * 9); b.y += b.vy * dt; b.x += Math.sin(b.age * 3 + b.r) * .15; }
+        const t = b.age / b.life; ctx.globalAlpha = t > .8 ? (1 - t) / .2 : 1;
+        const st = b.vy > 4 ? 1 + Math.min(.35, b.vy / 200) : 1;
+        if (b.vy > 4) { ctx.strokeStyle = 'rgba(200,230,255,.18)'; ctx.lineWidth = b.r * .5; ctx.beginPath(); ctx.moveTo(b.x, b.y - b.r * 3); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        ctx.drawImage(SP.bead, b.x - b.r, b.y - b.r * st, b.r * 2, b.r * 2 * st);
+      }
+      for (let i = fly.length - 1; i >= 0; i--) {
+        const q = fly[i]; q.age += dt;
+        if (q.k === 'gfly') {
+          const z = Math.min(1, q.age / q.hit);
+          if (q.age >= q.hit) { this.splat(q.tx, q.ty, q.r, q.spr); fly.splice(i, 1); continue; }
+          const e = 1 - (1 - z) * (1 - z); q.x = q.x0 + (q.tx - q.x0) * e; q.y = q.y0 + (q.ty - q.y0) * e - Math.sin(z * Math.PI) * 80;
+          const R = q.r * (.12 + .88 * z * z); ctx.globalAlpha = 1; ctx.drawImage(q.spr, q.x - R, q.y - R, R * 2, R * 2);
+          continue;
+        }
+        if (q.k === 'jet') {
+          if (q.age >= q.hit) { const big = Math.random(); bead(q.x, q.y, big > .9 ? rnd(10, 20) : big > .55 ? rnd(5, 10) : rnd(1.5, 5)); fly.splice(i, 1); continue; }
+          q.x += q.vx * dt; q.y += q.vy * dt; const z = q.age / q.hit, w = q.r * (1 + z * 3);
+          ctx.globalAlpha = .85; ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(60,150,255,.55)'; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx * .018, q.y - q.vy * .018); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = w * .35; ctx.stroke();
+          continue;
+        }
+        if (q.age > q.life) {
+          if (q.k === 'bub') { fly.push({ k: 'pop', x: q.x, y: q.y, r: q.r, age: 0, life: .25 }); for (let j = 0; j < 5; j++) bead(q.x + rnd(-q.r, q.r), q.y + rnd(-q.r, q.r), rnd(1.5, 4)); if (Math.random() < .4) sfx.pop(); }
+          fly.splice(i, 1); continue;
+        }
+        const t = q.age / q.life;
+        if (q.k === 'flash') { const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r + t * 900); g.addColorStop(0, `rgba(210,240,255,${.45 * (1 - t)})`); g.addColorStop(1, 'rgba(210,240,255,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+        else if (q.k === 'splat') { if (q.age > .6) { q.vy = Math.min(q.vy + dt * 30, 40); q.y += q.vy * dt; } const R = q.r * (1 + Math.min(.3, q.age)); ctx.save(); ctx.translate(q.x, q.y); ctx.scale(1.4, .78 + Math.min(.25, q.age * .1)); ctx.globalAlpha = .92 * (t > .6 ? (1 - t) / .4 : 1); ctx.drawImage(q.spr, -R, -R, R * 2, R * 2); ctx.restore(); }
+        else if (q.k === 'drip') { q.y += q.vy * dt; q.vy += dt * 20; ctx.globalAlpha = t > .6 ? (1 - t) / .4 : 1; ctx.drawImage(q.spr, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2.3); }
+        else if (q.k === 'bub') { q.vx *= .99; q.vy *= .995; q.x += (q.vx + Math.sin(q.age * 2 + q.ph) * 30) * dt; q.y += q.vy * dt; ctx.globalAlpha = t < .1 ? t / .1 : 1; const d = q.r * 2; ctx.drawImage(SP.bubble, q.x - q.r, q.y - q.r, d, d); }
+        else if (q.k === 'pop') { q.r += 160 * dt; ctx.globalAlpha = 1 - t; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7); ctx.stroke(); }
+        else if (q.k === 'fog') { q.vx *= .97; q.vy *= .97; q.x += q.vx * dt; q.y += q.vy * dt; q.r += 70 * dt; ctx.globalAlpha = .55 * (1 - t); const d = q.r * 2; ctx.drawImage(SP.mist, q.x - q.r, q.y - q.r, d, d); }
+        else if (q.k === 'tw') { const s = Math.sin(t * Math.PI), R = q.r * s; ctx.globalAlpha = s; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot + t); ctx.drawImage(SP.star, -R, -R, R * 2, R * 2); ctx.restore(); }
+      }
+      ctx.globalAlpha = 1;
+    },
+  };
+})();
+
+/* ---------- per-section particle stage ---------- */
+const stages = [];
+class FX {
+  constructor(host, cfg) {
+    this.host = host; this.cv = $('canvas.fx', host); this.ctx = this.cv.getContext('2d');
+    this.p = []; this.cfg = cfg || {}; this.on = false; this.acc = {}; this.boost = 1; this.t = 0; this.seen = false;
+    new ResizeObserver(() => this.size()).observe(this.cv); this.size();
+    new IntersectionObserver(([e]) => { this.on = e.isIntersecting; if (e.intersectionRatio > .45 && !this.seen) { this.seen = true; this.cfg.enter?.call(this); } }, { threshold: [0, .45] }).observe(host);
+    stages.push(this);
+  }
+  size() { const r = this.cv.getBoundingClientRect(); this.W = r.width; this.H = r.height; this.cv.width = Math.round(r.width * DPR); this.cv.height = Math.round(r.height * DPR); }
+  pt(img, fx, fy) { const a = img.getBoundingClientRect(), c = this.cv.getBoundingClientRect(); return { x: a.left - c.left + fx * a.width, y: a.top - c.top + fy * a.height, s: a.width / 900 }; }
+  vp(img, fx, fy) { const a = img.getBoundingClientRect(); return { x: a.left + fx * a.width, y: a.top + fy * a.height, s: a.width / 900 }; }
+  add(kind, o) {
+    if (this.p.length > 420) return;
+    const sp = o.spread ?? .1, a = o.a + (Math.random() - .5) * sp * 2, v = o.v * (.8 + Math.random() * .4);
+    this.p.push({ k: kind, x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: o.r * (.7 + Math.random() * .6), age: 0, life: o.life * (.8 + Math.random() * .4), g: o.g ?? 0, spr: o.spr, b: 0, ph: Math.random() * 6 });
+  }
+  emit(kind, src, n) {
+    const s = src.s || 1;
+    for (let i = 0; i < n; i++) {
+      if (kind === 'gel') this.add('gel', { x: src.x, y: src.y, a: src.a - .28, v: 640 * s, r: 8 * s, life: 2.2, g: 760 * s, spread: .1, spr: src.spr || SP.gelBlue });
+      else if (kind === 'zgel') this.add('zgel', { x: src.x, y: src.y, a: src.a - .4, v: 220 * s, r: 6 * s, life: .7, spread: 1.1, spr: src.spr || SP.gelBlue });
+      else if (kind === 'drop') this.add('drop', { x: src.x, y: src.y, a: src.a - .3, v: 600 * s, r: 3.4 * s, life: 1.4, g: 1000 * s, spread: .1 });
+      else if (kind === 'bead') this.add('gel', { x: src.x, y: src.y, a: src.a, v: 560 * s, r: 4.5 * s, life: 1.3, g: 900 * s, spread: .3, spr: SP.mist });
+      else if (kind === 'bubble') this.add('bubble', { x: src.x, y: src.y, a: src.a, v: 150 * s, r: (14 + Math.random() * 22) * s, life: 4.5, g: -30 * s, spread: .6 });
+      else if (kind === 'mist') this.add('mist', { x: src.x, y: src.y, a: src.a, v: 260 * s, r: 16 * s, life: 1.4, g: -40 * s, spread: .35 });
+      else if (kind === 'spark') this.add('spark', { x: src.x, y: src.y, a: src.a, v: 420 * s, r: 2, life: .45, g: 300, spread: .8 });
+      else if (kind === 'tw') this.p.push({ k: 'tw', x: src.x, y: src.y, r: rnd(6, 16) * (src.s || 1) * 1.6, age: 0, life: rnd(.7, 1.4), rot: Math.random() * 3, vx: 0, vy: rnd(-20, -5), g: 0 });
+    }
+  }
+  step(dt) {
+    if (this.cfg.tick) this.cfg.tick.call(this, dt);
+    const { ctx, W, H } = this, p = this.p;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+    for (let i = p.length - 1; i >= 0; i--) {
+      const q = p[i]; q.age += dt;
+      if (q.age > q.life || q.x < -80 || q.x > W + 80 || q.y > H + 80 || q.y < -120) {
+        if (q.k === 'zgel' && q.age > q.life) { const c = this.cv.getBoundingClientRect(); glass.splat(c.left + q.x, c.top + q.y, q.rEnd || q.r * 8, q.spr); }
+        p.splice(i, 1); continue;
+      }
+      q.vy += q.g * dt;
+      if (q.k === 'bubble') { q.vx *= .985; q.x += Math.sin(q.age * 2.4 + q.ph) * .5; }
+      if (q.k === 'mist') { q.vx *= .96; q.vy *= .96; q.r += 40 * dt; }
+      if (q.k === 'zgel') { q.vx *= .97; q.vy *= .97; }
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      if (q.k === 'gel' && q.y > H - 10 && q.vy > 0 && q.b < 2) { q.vy *= -.42; q.vx *= .7; q.b++; }
+      const t = q.age / q.life, fade = t > .75 ? 1 - (t - .75) / .25 : 1;
+      ctx.globalAlpha = Math.max(0, fade);
+      if (q.k === 'gel') { const d = q.r * 2; ctx.drawImage(q.spr, q.x - q.r, q.y - q.r, d, d); }
+      else if (q.k === 'zgel') { const RR = q.r * (1 + 10 * t * t), d = RR * 2; ctx.globalAlpha = 1; ctx.drawImage(q.spr, q.x - RR, q.y - RR, d, d); q.rEnd = RR; }
+      else if (q.k === 'drop') {
+        ctx.strokeStyle = 'rgba(40,150,255,.75)'; ctx.lineWidth = q.r * 1.3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx * .025, q.y - q.vy * .025); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = q.r * .4; ctx.stroke();
+      }
+      else if (q.k === 'bubble') { const d = q.r * 2; ctx.drawImage(SP.bubble, q.x - q.r, q.y - q.r, d, d); }
+      else if (q.k === 'mist') { const d = q.r * 2; ctx.drawImage(SP.mist, q.x - q.r, q.y - q.r, d, d); }
+      else if (q.k === 'spark') { ctx.strokeStyle = '#9ff3ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx * .03, q.y - q.vy * .03); ctx.stroke(); }
+      else if (q.k === 'tw') { const s = Math.sin(t * Math.PI), R = q.r * s; ctx.globalAlpha = s; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot + t * 1.5); ctx.drawImage(SP.star, -R, -R, R * 2, R * 2); ctx.restore(); }
+    }
+    ctx.globalAlpha = 1;
+  }
+  rate(key, perSec, dt, fn) { if (reduce) return; this.acc[key] = (this.acc[key] || 0) + perSec * dt * this.boost; while (this.acc[key] >= 1) { this.acc[key]--; fn(); } }
+  every(key, sec, dt, fn) { if (reduce) return; this.acc[key] = (this.acc[key] || 0) + dt; if (this.acc[key] >= sec) { this.acc[key] = 0; fn(); } }
+}
+
+/* ---------- recipes (positions are fractions of each picture) ---------- */
+const img = id => document.getElementById(id);
+let mode = 'gel';
+const kick = () => { const k = img('gunKick'); k.classList.remove('kick'); void k.offsetWidth; k.classList.add('kick'); };
+const M = { gun: [.985, .275, -.06], gat: [.796, .411, -.5], axe: [.2, .04, -1.75], car: [.11, .12, Math.PI + .4] };
+const at = (fx, id, m, extra) => Object.assign(fx.pt(img(id), m[0], m[1]), { a: m[2] }, extra);
+const atV = (fx, id, m) => Object.assign(fx.vp(img(id), m[0], m[1]), { a: m[2] });
+const sparkle = (fx, id, n) => { for (let i = 0; i < n; i++) fx.emit('tw', fx.pt(img(id), rnd(.05, .95), rnd(.05, .9)), 1); };
+const recipes = {
+  blaster: {
+    tick(dt) {
+      const m = at(this, 'im-gun', M.gun);
+      if (mode === 'gel') { this.rate('g', 1.4, dt, () => { const v = atV(this, 'im-gun', M.gun); glass.gel(v.x, v.y, SP.gelBlue); }); this.rate('g1', 4, dt, () => this.emit('gel', m, 1)); }
+      if (mode === 'agua') { this.rate('w', 50, dt, () => this.emit('drop', m, 1)); this.every('jet', 2.6, dt, () => { const v = atV(this, 'im-gun', M.gun); glass.jet(v.x, v.y, -.15, 110, 1.1, .9); kick(); }); }
+      if (mode === 'burbujas') { this.rate('b', 3.2, dt, () => { const v = atV(this, 'im-gun', M.gun); glass.bubble(v.x, v.y, v.s * 1.2); }); this.rate('b2', 3, dt, () => this.emit('bubble', m, 1)); }
+    },
+    enter() { recipes.blaster.burst.call(this); },
+    burst() {
+      const m = at(this, 'im-gun', M.gun), v = atV(this, 'im-gun', M.gun);
+      kick();
+      if (mode === 'gel') { for (let i = 0; i < 16; i++) setTimeout(() => { const p = atV(this, 'im-gun', M.gun); glass.gel(p.x, p.y, SP.gelBlue); this.emit('gel', m, 1); sfx.pew(); if (i % 4 === 0) kick(); }, i * 85); }
+      if (mode === 'agua') { glass.jet(v.x, v.y, -.15, 300, 1.4, 1.1); sfx.splash(); }
+      if (mode === 'burbujas') { for (let i = 0; i < 30; i++) setTimeout(() => { glass.bubble(v.x, v.y, v.s * 1.3); if (i % 6 === 0) sfx.pop(); }, i * 45); }
+    },
+  },
+  gatling: {
+    tick(dt) {
+      const m = at(this, 'im-gatling', M.gat);
+      this.rate('w', 45, dt, () => this.emit('drop', m, 1)); this.rate('d', 6, dt, () => this.emit('bead', m, 1));
+      if (this.hold) { const v = atV(this, 'im-gatling', M.gat); glass.jet(v.x, v.y, -.5, Math.round(320 * dt), 1.5, 1.2); }
+      else this.every('jet', 6, dt, () => { const v = atV(this, 'im-gatling', M.gat); glass.jet(v.x, v.y, -.5, 140, 1.3, 1.1); });
+    },
+    enter() { const v = atV(this, 'im-gatling', M.gat); glass.jet(v.x, v.y, -.5, 380, 1.6, 1.25); sfx.splash(); },
+  },
+  axe: {
+    tick(dt) { this.rate('m', 4, dt, () => this.emit('mist', at(this, 'im-axe', M.axe), 1)); },
+    burst() { const m = at(this, 'im-axe', M.axe), v = atV(this, 'im-axe', M.axe); for (let i = 0; i < 30; i++) setTimeout(() => this.emit('mist', m, 1), i * 15); glass.mist(v.x, v.y); sfx.whoosh(); },
+    enter() { recipes.axe.burst.call(this); },
+  },
+  tank: {
+    tick(dt) {
+      const m = at(this, 'im-car', M.car, { spr: SP.gelCyan });
+      this.rate('a', 2.4, dt, () => this.emit('gel', m, 1));
+      this.rate('z', .35, dt, () => { const v = atV(this, 'im-car', M.car); glass.gel(v.x, v.y, SP.gelCyan, .85); });
+    },
+    burst() {
+      const box = img('im-car');
+      for (let i = 0; i < 12; i++) setTimeout(() => {
+        const m = at(this, 'im-car', M.car, { spr: SP.gelCyan }), v = atV(this, 'im-car', M.car);
+        this.emit('gel', m, 2); glass.gel(v.x, v.y, SP.gelCyan, .9); sfx.pew();
+        box.classList.remove('kick'); void box.offsetWidth; box.classList.add('kick');
+      }, i * 110);
+    },
+  },
+  pinkhero: { tick(dt) { this.rate('s', 7, dt, () => sparkle(this, 'im-maymay', 1)); }, burst() { const r = img('im-maymay').getBoundingClientRect(); for (let i = 0; i < 60; i++) setTimeout(() => glass.twinkleAt(rnd(0, innerWidth), rnd(0, innerHeight)), i * 18); sparkle(this, 'im-maymay', 30); sfx.chime(); } },
+  outfit: { tick(dt) { this.rate('s', 4, dt, () => sparkle(this, 'im-outfit', 1)); } },
+  stroller: { tick(dt) { this.rate('s', 4, dt, () => sparkle(this, 'im-stroller', 1)); } },
+  ball: {}, spin: {},
+  squish: { tick(dt) { this.rate('b', 1.2, dt, () => this.emit('bubble', Object.assign(this.pt(img('im-squish'), Math.random(), .9), { a: -1.57 }), 1)); } },
+};
+const fxBy = {};
+$$('[data-fx]').forEach(h => { fxBy[h.dataset.fx] = new FX(h, recipes[h.dataset.fx]); });
+
+/* ---------- controls ---------- */
+$$('.seg [data-mode]').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; $$('.seg [data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  recipes.blaster.burst.call(fxBy.blaster);
+}));
+$$('[data-burst]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.burst; recipes[k].burst.call(fxBy[k]); }));
+$$('[data-hold]').forEach(b => {
+  const fx = fxBy[b.dataset.hold];
+  const on = () => { fx.hold = true; fx.boost = 3; sfx.splash(); }, off = () => { fx.hold = false; fx.boost = 1; };
+  b.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => b.addEventListener(e, off));
+  b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) on(); });
+  b.addEventListener('keyup', off);
+});
+$$('[data-go]').forEach(b => b.addEventListener('click', () => { const t = document.getElementById(b.dataset.go); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
+img('im-squish').addEventListener('pointerdown', e => {
+  const im = e.currentTarget; im.classList.remove('squish'); void im.offsetWidth; im.classList.add('squish');
+  const r = im.getBoundingClientRect(); for (let i = 0; i < 14; i++) setTimeout(() => glass.bubble(r.left + r.width * rnd(.3, .7), r.top + r.height * .5, 1.2), i * 40);
+  sfx.pop();
+});
+[['pinkTap', 'pinkhero', 'im-maymay'], [null, 'outfit', 'im-outfit'], [null, 'stroller', 'im-stroller']].forEach(([, fx, id]) => {
+  img(id).closest('.pwrap').addEventListener('click', () => { sparkle(fxBy[fx], id, 26); const r = img(id).getBoundingClientRect(); for (let i = 0; i < 24; i++) glass.twinkleAt(r.left + rnd(-.1, 1.1) * r.width, r.top + rnd(-.1, 1.1) * r.height); sfx.chime(); });
+});
+
+/* ---------- order: pick, add, send the detailed list by WhatsApp ---------- */
+const WA = '51961065539';
+const SW = { Azul: '#2f7bff', Rojo: '#e8213a', Naranja: '#ff7a1a', Verde: '#9be22a', Amarillo: '#ffd21a', Morado: '#8a3fd6', 'Verde lima': '#6ccf2f' };
+const CATALOG = [
+  ['h-blue', 'Lanzador M416 3 en 1 (hidrogel, agua y burbujas)'],
+  ['p-gatling', 'Gatling de agua M416'],
+  ['p-axe', 'Espada hacha 2 en 1', 'Color', ['Azul', 'Rojo']],
+  ['p-spin', 'Sable doble giratorio'],
+  ['p-tank', 'Carro lanza hidrogel a control remoto azul ST-08'],
+  ['p-ball', 'Pelota giratoria antiestrés', 'Color', ['Naranja', 'Amarillo', 'Morado', 'Verde lima']],
+  ['p-squish', 'Kit squishy de 8 piezas'],
+  ['h-pink', 'Muñeca bebé Maymay Baby'],
+  ['p-outfit', 'Muñeca bebé con muda de ropa'],
+  ['p-stroller', 'Coche paseador con muñeca'],
+];
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('bt-cart') || '[]'); } catch (e) {}
+const save = () => { try { localStorage.setItem('bt-cart', JSON.stringify(cart)); } catch (e) {} };
+const qtyBox = (n, on) => { const q = document.createElement('div'); q.className = 'qty'; q.innerHTML = '<button type="button" aria-label="Uno menos">−</button><output>' + n + '</output><button type="button" aria-label="Uno más">+</button>'; const [m, p] = q.querySelectorAll('button'); m.onclick = () => on(-1); p.onclick = () => on(1); return q; };
+const waIcon = $('#fab svg').outerHTML;
+CATALOG.forEach(([id, name, vlabel, vars]) => {
+  const sec = document.getElementById(id); if (!sec) return;
+  const host = $('.info', sec) || $('.wrap > div', sec);
+  const box = document.createElement('div'); box.className = 'order';
+  let variant = vars ? vars[0] : '', n = 1;
+  if (vars) {
+    const l = document.createElement('p'); l.className = 'lbl'; l.textContent = vlabel; box.appendChild(l);
+    const g = document.createElement('div'); g.className = 'opt'; g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', vlabel + ' de ' + name);
+    vars.forEach((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', i === 0); b.innerHTML = '<i style="background:' + (SW[v] || '#ccc') + '"></i>' + v;
+      b.onclick = () => { variant = v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); if (id === 'p-axe') pickAxe(v); };
+      g.appendChild(b); });
+    box.appendChild(g);
+  }
+  const buy = document.createElement('div'); buy.className = 'buy';
+  const q = qtyBox(1, d => { n = Math.max(1, Math.min(99, n + d)); q.querySelector('output').textContent = n; });
+  const add = document.createElement('button'); add.type = 'button'; add.className = 'btn wa'; add.innerHTML = waIcon + 'Agregar al pedido';
+  add.onclick = () => {
+    const it = cart.find(x => x.name === name && x.variant === variant);
+    if (it) it.n += n; else cart.push({ name, variant, n });
+    save(); renderCart(); sfx.chime();
+    add.classList.add('done'); add.innerHTML = waIcon + '¡Agregado! Ver pedido';
+    clearTimeout(add._t); add._t = setTimeout(() => { add.classList.remove('done'); add.innerHTML = waIcon + 'Agregar al pedido'; }, 2600);
+    if (add.dataset.ready) openCart(); add.dataset.ready = 1; setTimeout(() => delete add.dataset.ready, 2600);
+    fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump');
+  };
+  buy.append(q, add); box.appendChild(buy);
+  const chips = $('.chips', host); host.insertBefore(box, chips || null);
+});
+const fab = $('#fab'), dlg = $('#cart'), list = $('#cartList'), send = $('#send');
+const fields = ['#oName', '#oPlace', '#oNote'].map(q => $(q));
+function message() {
+  const [nm, pl, nt] = fields.map(f => f.value.trim());
+  if (!cart.length) return 'Hola Burgos Toys, quiero información de su catálogo de juguetes.';
+  const lines = cart.map((x, i) => (i + 1) + '. ' + x.name + (x.variant ? ', color ' + x.variant : '') + ' x ' + x.n);
+  const total = cart.reduce((a, x) => a + x.n, 0);
+  const out = ['Hola Burgos Toys, quiero hacer este pedido:', '', ...lines, '', 'Total: ' + total + (total === 1 ? ' unidad' : ' unidades')];
+  if (nm) out.push('Nombre: ' + nm);
+  if (pl) out.push('Entrega en: ' + pl);
+  if (nt) out.push('Nota: ' + nt);
+  out.push('', '¿Me confirman precio y disponibilidad? Gracias.');
+  return out.join('\n');
+}
+function renderCart() {
+  const total = cart.reduce((a, x) => a + x.n, 0);
+  $('#fabN').textContent = total;
+  list.innerHTML = ''; $('#cartEmpty').hidden = cart.length > 0;
+  cart.forEach((x, i) => {
+    const li = document.createElement('li');
+    const t = document.createElement('div'); t.innerHTML = '<b></b><small></small>'; t.querySelector('b').textContent = x.name; t.querySelector('small').textContent = x.variant ? 'Color ' + x.variant : 'Unidad';
+    const q = qtyBox(x.n, d => { x.n = Math.max(1, Math.min(99, x.n + d)); save(); renderCart(); });
+    const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = 'Quitar'; rm.onclick = () => { cart.splice(i, 1); save(); renderCart(); };
+    li.append(t, q, rm); list.appendChild(li);
+  });
+  send.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(message());
+}
+function openCart() { renderCart(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+fab.addEventListener('click', openCart);
+fields.forEach(f => f.addEventListener('input', renderCart));
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+renderCart();
+
+function pickAxe(v) { $$('#p-axe [data-axe]').forEach(el => el.classList.toggle('pick', el.dataset.axe === v)); }
+pickAxe('Azul');
+/* the real sword-axe clip: plays muted while on screen, sound on request */
+{
+  const v = $('#axeVid'), b = $('#axeSnd');
+  if (reduce) v.controls = true;
+  else new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }, { threshold: .3 }).observe(v);
+  b.addEventListener('click', () => { v.muted = !v.muted; b.setAttribute('aria-pressed', !v.muted); if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } });
+}
+
+/* tilt on hover */
+if (!reduce && matchMedia('(hover:hover)').matches) $$('.tilt').forEach(f => {
+  f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; f.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`; });
+  f.addEventListener('pointerleave', () => { f.style.transform = ''; });
+});
+
+/* ---------- light sweeping across the cut-out toys ---------- */
+const shines = $$('canvas.shine').map(c => ({ c, im: img(c.dataset.for), ctx: c.getContext('2d'), t: Math.random() * 4 }));
+function drawShine(s, dt) {
+  const { c, im, ctx } = s; if (!im.complete || !im.naturalWidth) return;
+  const w = Math.round(im.clientWidth), h = Math.round(im.clientHeight); if (!w) return;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  s.t += dt; const p = (s.t % 5) / 5;
+  ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, w, h);
+  if (p > .55) return;
+  ctx.drawImage(im, 0, 0, w, h);
+  ctx.globalCompositeOperation = 'source-in';
+  const x = (p / .55) * (w * 1.6) - w * .3, g = ctx.createLinearGradient(x - w * .14, 0, x + w * .14, h * .3);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+}
+
+/* ---------- spinning ball rings ---------- */
+const ringG = $('#ringG');
+const arcs = [[430, 110, 24], [480, 160, 16], [390, 66, 12]];
+ringG.innerHTML = arcs.map(([rx, ry, w]) => `<path d="M ${477 - rx} 1010 A ${rx} ${ry} 0 0 0 ${477 + rx} 1010" stroke="url(#rg)" stroke-width="${w}" stroke-dasharray="${rx * .9} ${rx * 1.4}"/>`).join('');
+const ringPaths = $$('path', ringG);
+let ballV = 1, ballOff = 0;
+$('#ballGo').addEventListener('click', () => { ballV = 9; sfx.whoosh(); });
+
+/* ---------- spinner ---------- */
+const room = $('#room');
+const make = cls => { const d = document.createElement('div'); d.className = cls; d.innerHTML = '<div class="axis"><div class="blade t"></div><div class="blade b"></div></div><img src="img/spinner.png" alt="" width="900" height="900" draggable="false">'; room.appendChild(d); return d; };
+const ghosts = [make('trail'), make('trail')], spin = make('spin');
+let ang = 0, vel = reduce ? 0 : 60, drag = null;
+const center = () => { const r = room.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const angleAt = e => { const [cx, cy] = center(); return Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI; };
+room.addEventListener('pointerdown', e => { room.setPointerCapture(e.pointerId); drag = { a: angleAt(e), t: performance.now() }; vel = 0; });
+room.addEventListener('pointermove', e => {
+  if (!drag) return; const a = angleAt(e), now = performance.now();
+  let d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+  ang += d; const dt = Math.max(8, now - drag.t) / 1000; vel = vel * .5 + (d / dt) * .5; drag = { a, t: now };
+});
+const end = () => { if (drag) { drag = null; if (Math.abs(vel) > 300) sfx.whoosh(); } };
+room.addEventListener('pointerup', end); room.addEventListener('pointercancel', end);
+$('#spinGo').addEventListener('click', () => { vel = (vel >= 0 ? 1 : -1) * 2200; sfx.whoosh(); });
+const bladeT = $('#bladeT');
+bladeT.addEventListener('click', () => { const on = room.classList.toggle('off'); bladeT.setAttribute('aria-pressed', !on); bladeT.textContent = on ? 'Encender hojas' : 'Apagar hojas'; if (!on) tone('sawtooth', 90, 140, .5, .05); });
+const rpm = $('#rpm');
+let rpmShown = -1;
+
+/* ---------- one loop for everything ---------- */
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  for (const s of stages) if (s.on && s.W) s.step(dt);
+  glass.step(dt);
+  if (!reduce) for (const s of shines) { const st = fxBy[s.c.closest('[data-fx]').dataset.fx]; if (st && st.on) drawShine(s, dt); }
+  if (!drag) { const base = reduce ? 0 : 60; vel += (base - vel) * (1 - Math.exp(-dt * .55)); ang += vel * dt; }
+  spin.style.transform = `rotate(${ang}deg)`;
+  ghosts[0].style.transform = `rotate(${ang - vel * .025}deg)`; ghosts[1].style.transform = `rotate(${ang - vel * .05}deg)`;
+  ghosts.forEach(g => g.style.visibility = Math.abs(vel) > 250 ? 'visible' : 'hidden');
+  const r = Math.round(Math.abs(vel) / 6); if (r !== rpmShown && (now | 0) % 3 === 0) { rpmShown = r; rpm.textContent = r + ' rpm'; }
+  const sfxFx = fxBy.spin;
+  if (sfxFx.on && Math.abs(vel) > 700 && !room.classList.contains('off') && !reduce) {
+    const R = room.getBoundingClientRect(), c = sfxFx.cv.getBoundingClientRect(), len = R.width * .34 * 1.42;
+    const a = (ang + 33 - 90) * Math.PI / 180, sgn = Math.random() < .5 ? 1 : -1;
+    const x = R.left - c.left + R.width / 2 + Math.cos(a) * len * sgn, y = R.top - c.top + R.height / 2 + Math.sin(a) * len * sgn;
+    sfxFx.emit('spark', { x, y, a: a + sgn * Math.PI / 2 * Math.sign(vel), s: 1 }, 2);
+  }
+  ballV += (1 - ballV) * (1 - Math.exp(-dt * .8)); ballOff -= (reduce ? 0 : 260) * ballV * dt;
+  ringPaths.forEach((p, i) => p.setAttribute('stroke-dashoffset', (ballOff * (1 + i * .3)).toFixed(1)));
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- worlds ---------- */
+const wipe = $('#wipe');
+const worldBg = { blue: '#0f2fa3', pink: '#ffd9e8' };
+function setWorld(w, from) {
+  if (w !== 'blue' && w !== 'pink') w = 'blue';
+  const apply = () => {
+    document.body.dataset.world = w; glass.clear();
+    $$('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
+    stages.forEach(s => s.size());
+  };
+  if (!from || reduce || document.body.dataset.world === w) { apply(); return; }
+  const r = from.getBoundingClientRect();
+  wipe.style.transition = 'none'; wipe.style.background = worldBg[w]; wipe.style.opacity = 1;
+  wipe.style.clipPath = `circle(0 at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`;
+  void wipe.offsetWidth;
+  wipe.style.transition = ''; wipe.style.clipPath = `circle(150% at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`;
+  setTimeout(() => { apply(); scrollTo({ top: 0 }); wipe.style.transition = 'opacity .45s'; wipe.style.opacity = 0; setTimeout(() => { wipe.style.clipPath = 'circle(0 at 50% 0)'; }, 460); }, 760);
+}
+$$('.switch button').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.w); setWorld(b.dataset.w, b); }));
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'blue' || h === 'pink') setWorld(h); });
+setWorld(location.hash.slice(1) || 'blue');
+}
+</script>
+</body>
+</html>
