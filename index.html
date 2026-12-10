@@ -844,7 +844,7 @@ const fmt = n => 'S/ ' + (Number.isInteger(n) ? n : n.toFixed(2));
 /* every toy for sale. w: which world lists it (all = both). img empty = no photo yet: the card keeps an empty slot for it.
    sec: the studio section that shows it in action. vid: its real video. o: options, a price on an option overrides p */
 const PRODUCTS = [
-  { id: 'x30', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 100, w: 'blue', img: 'img/pistola-x30.jpg', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
+  { id: 'x30', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 105, w: 'blue', img: 'img/pistola-x30.jpg', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
   { id: 'giratoria', n: 'Espada giratoria con luces', p: 73, w: 'blue', img: 'img/espada-giratoria.jpg', cover: 1, sec: 'p-spin', vid: 'vid/espada-giratoria.mp4' },
   { id: 'tank', n: 'Carro lanza hidrogel a control remoto', p: 48, w: 'blue', img: 'img/car-blue.webp', sec: 'p-tank' },
   { id: 'gatling', n: 'Gatling de agua RGB', p: 35, w: 'blue', img: 'img/water-gatling.jpg', cover: 1, sec: 'p-gatling' },
@@ -874,7 +874,7 @@ const PRODUCTS = [
   { id: '2006c', n: 'Muñeca en caja', c: '2006C', p: 25, w: 'pink' },
   { id: 'sonaja', n: 'Sonaja con mordedor de agua', c: '3699-38', p: 22, w: 'pink' },
   { id: 'pelota', n: 'Pelota giratoria antiestrés', p: 11, w: 'all', img: 'img/spinning-ball.jpg', cover: 1, sec: 'p-ball', o: [{ l: 'Versión', v: [{ v: 'Con luz', p: 11 }, { v: 'Sin luz', p: 10 }] }, { l: 'Color', v: [{ v: 'Naranja' }, { v: 'Amarillo' }, { v: 'Morado' }, { v: 'Verde lima' }] }] },
-  { id: 'squishy', n: 'Squishy sorpresa', p: 11, w: 'all', img: 'img/squishy-kit.jpg', cover: 1, sec: 'p-squish' },
+  { id: 'squishy', n: 'Squishy sorpresa', p: 10, w: 'all', img: 'img/squishy-kit.jpg', cover: 1, sec: 'p-squish' },
   { id: 'outfit', n: 'Muñeca bebé con muda de ropa', p: 0, w: '', sec: 'p-outfit' },
 ];
 const byId = Object.fromEntries(PRODUCTS.map(x => [x.id, x]));
