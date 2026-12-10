@@ -200,6 +200,7 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 .roomwrap .pip{right:0;bottom:0}
 .vbox{border:0;padding:0;background:transparent;width:min(92vw,440px);max-width:none;overflow:visible}
 .vbox::backdrop{background:rgba(5,8,30,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.vbox img{width:100%;max-height:80dvh;object-fit:contain;border-radius:24px;background:#fff;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .vbox video{width:100%;max-height:80dvh;border-radius:24px;background:#000;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .vbox p{color:#fff;text-align:center;font:600 17px Fredoka,sans-serif;margin:12px 0 0}
 .vbox .x{position:absolute;top:-12px;right:-8px;z-index:2;border:0;background:#fff;color:#111;border-radius:50%;width:44px;height:44px;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -521,7 +522,7 @@ footer p{margin:0;color:var(--soft)}
     <p class="fine">Se abre WhatsApp con tu pedido escrito, listo para enviar al 961 065 539. Te confirmamos stock y entrega.</p>
   </form>
 </dialog>
-<dialog class="vbox" id="vbox" aria-label="Video del juguete"><button class="x" id="vboxX" aria-label="Cerrar video">×</button><video id="vboxV" controls playsinline></video><p id="vboxT"></p></dialog>
+<dialog class="vbox" id="vbox" aria-label="Video del juguete"><button class="x" id="vboxX" aria-label="Cerrar video">×</button><video id="vboxV" controls playsinline></video><img id="vboxI" alt="" hidden><p id="vboxT"></p></dialog>
 <canvas id="glass" aria-hidden="true"></canvas>
 <div class="wipe" id="wipe"></div>
 
@@ -850,7 +851,7 @@ const PRODUCTS = [
   { id: 'hacha', n: 'Espada hacha con luz y humo', p: 32, w: 'blue', img: 'img/axe-cut.webp', sec: 'p-axe', vid: 'vid/espada-hacha.mp4', o: [{ l: 'Color', v: [{ v: 'Azul' }, { v: 'Rojo' }] }] },
   { id: 'laser-g', n: 'Espada láser LED telescópica grande', p: 32, w: 'blue' },
   { id: 'laser-c', n: 'Espada láser LED telescópica chica', p: 28, w: 'blue' },
-  { id: 'friccion', n: 'Carro a fricción', c: '819-1', p: 10, w: 'blue' },
+  { id: 'friccion', n: 'Carro a fricción todoterreno', c: '819-1 · verde o rojo', p: 10, w: 'blue', img: 'img/carro-friccion.webp' },
   { id: 'dh2628b', n: 'Bebé con biberón y basin', c: 'DH2628B', p: 90, w: 'pink' },
   { id: 'dh2628d', n: 'Bebé con accesorios', c: 'DH2628D', p: 90, w: 'pink' },
   { id: 'dh2628c', n: 'Muñeca con basin', c: 'DH2628C', p: 90, w: 'pink' },
@@ -864,9 +865,9 @@ const PRODUCTS = [
   { id: 'coche', n: 'Muñeca con coche', c: '261-16', p: 48, w: 'pink', img: 'img/doll-stroller.webp', sec: 'p-stroller' },
   { id: 'floral', n: 'Muñeca floral', c: 'SK173/D', p: 37, w: 'pink' },
   { id: 'zr053a', n: 'Muñeca modelo ZR-053A', p: 35, w: 'pink' },
-  { id: 'pc2351', n: 'Muñeca modelo PC2351', p: 30, w: 'pink' },
+  { id: 'pc2351', n: 'Familia Beauty con bebés', c: 'PC2351', p: 30, w: 'pink', img: 'img/muneca-pc2351.webp' },
   { id: '5577', n: 'Muñeca modelo 5577', p: 29, w: 'pink' },
-  { id: 'hb001', n: 'Muñeca modelo HB001', p: 28, w: 'pink' },
+  { id: 'hb001', n: 'Muñeca Belinda con set escolar', c: 'HB001', p: 28, w: 'pink', img: 'img/muneca-hb001.webp' },
   { id: 's66661', n: 'Muñeca modelo S666-61', p: 27, w: 'pink' },
   { id: 's66610', n: 'Muñeca modelo S666-10', p: 25, w: 'pink' },
   { id: 'kk999', n: 'Muñeca modelo KK999', p: 25, w: 'pink' },
@@ -952,9 +953,9 @@ function renderGrid() {
     const li = document.createElement('li'); li.className = 'card';
     const ph = document.createElement(x.img ? 'button' : 'div');
     if (x.img) {
-      ph.type = 'button'; ph.className = 'ph' + (x.cover ? ' cover' : ''); ph.setAttribute('aria-label', x.vid ? 'Ver el video de ' + x.n : 'Ver ' + x.n + ' en acción');
+      ph.type = 'button'; ph.className = 'ph' + (x.cover ? ' cover' : ''); ph.setAttribute('aria-label', x.vid ? 'Ver el video de ' + x.n : x.sec ? 'Ver ' + x.n + ' en acción' : 'Ver la foto grande de ' + x.n);
       ph.innerHTML = '<img src="' + x.img + '" alt="" loading="lazy">' + (x.vid ? '<span class="badge">' + play + 'Video</span>' : '');
-      ph.onclick = () => x.vid ? openVid(x.vid, x.s || x.n) : goTo(x.sec);
+      ph.onclick = () => x.vid ? openVid(x.vid, x.s || x.n) : x.sec ? goTo(x.sec) : openImg(x.img, x.n);
     } else { ph.className = 'ph empty'; ph.innerHTML = cam + '<span>Foto pronto</span>'; }
     const cb = document.createElement('div'); cb.className = 'cb';
     cb.innerHTML = '<h3></h3>' + (x.c ? '<small>Cód. ' + x.c + '</small>' : '') + '<div class="row"><p class="amt">' + (x.o && lowest(x) !== x.p ? '<em>desde</em>' : '') + '<span>S/</span>' + lowest(x) + '</p></div>';
@@ -981,7 +982,12 @@ $$('.filters button').forEach(b => b.addEventListener('click', () => { filt = b.
 
 /* real videos: small reel plays muted on screen, opens big with sound */
 const vbox = $('#vbox'), vboxV = $('#vboxV');
+function openImg(src, title) {
+  vboxV.hidden = true; const i = $('#vboxI'); i.hidden = false; i.src = src; i.alt = title; $('#vboxT').textContent = title;
+  if (vbox.showModal) vbox.showModal(); else vbox.setAttribute('open', '');
+}
 function openVid(src, title) {
+  vboxV.hidden = false; $('#vboxI').hidden = true;
   vboxV.src = src; vboxV.muted = false; $('#vboxT').textContent = title + ' · video real';
   if (vbox.showModal) vbox.showModal(); else vbox.setAttribute('open', '');
   vboxV.play().catch(() => {});
