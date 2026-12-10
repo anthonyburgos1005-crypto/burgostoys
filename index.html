@@ -182,6 +182,69 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 .dolls-head h2{font-size:clamp(38px,5vw,64px)}
 .dolls-head p{margin:0;color:var(--soft);max-width:30em}
 
+/* price sticker in each studio section */
+.pr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pr b{font:700 clamp(30px,3.4vw,40px)/1 Fredoka,sans-serif;letter-spacing:-.02em;background:var(--acc);color:var(--acc-ink);padding:8px 18px 9px;border-radius:18px;transform:rotate(-2.5deg);box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000);font-variant-numeric:tabular-nums}
+.pr b small{font-size:.52em;margin-right:5px;font-weight:600}
+.pr span{font-size:14px;color:var(--soft);font-weight:700}
+.pr.ask b{font-size:20px;transform:none}
+.pr b.pop{animation:squish .5s cubic-bezier(.3,1.6,.5,1)}
+
+/* real videos: a small reel on the studio that opens big with sound */
+.pip{position:absolute;right:2%;bottom:3%;z-index:4;width:min(27%,170px);aspect-ratio:9/16;margin:0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #fff,0 18px 40px -12px rgba(0,0,0,.6);transform:rotate(3deg);cursor:pointer;transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
+.pip:hover{transform:rotate(0) scale(1.05)}
+.pip video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pip figcaption{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;font:600 12px Fredoka,sans-serif;padding:5px 8px;white-space:nowrap;display:flex;gap:6px;justify-content:center;align-items:center}
+.pip figcaption svg{width:12px;height:12px}
+.roomwrap{position:relative}
+.roomwrap .pip{right:0;bottom:0}
+.vbox{border:0;padding:0;background:transparent;width:min(92vw,440px);max-width:none;overflow:visible}
+.vbox::backdrop{background:rgba(5,8,30,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.vbox video{width:100%;max-height:80dvh;border-radius:24px;background:#000;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.vbox p{color:#fff;text-align:center;font:600 17px Fredoka,sans-serif;margin:12px 0 0}
+.vbox .x{position:absolute;top:-12px;right:-8px;z-index:2;border:0;background:#fff;color:#111;border-radius:50%;width:44px;height:44px;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+
+/* price list: every toy of the world, with or without photo */
+.shop{background:var(--bg2)}
+.shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}
+.shop-head h2{font-size:clamp(38px,5vw,64px)}
+.shop-head .kick{font:600 15px Fredoka,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.shop-head p{margin:0;color:var(--soft);max-width:26em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:44px;padding:0 16px;font:600 15px Fredoka,sans-serif}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--panel);border-radius:24px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;overflow:hidden;transition:translate .25s,box-shadow .25s}
+.card:hover{translate:0 -4px;box-shadow:0 0 0 1px var(--line),0 18px 30px -18px rgba(0,0,0,.45)}
+.ph{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;display:block;width:100%;background:radial-gradient(110% 85% at 50% 32%,#fff,#c3d3ff 75%);overflow:hidden;cursor:pointer}
+body[data-world=pink] .ph{background:radial-gradient(110% 85% at 50% 32%,#fff,#ffd3e5 75%)}
+.ph img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ph.cover img{object-fit:cover;padding:0}
+.card:hover .ph img{transform:scale(1.05)}
+.ph.empty{cursor:default;background:none;width:auto;margin:10px 10px 0;border:2px dashed var(--line);border-radius:18px;display:grid;place-items:center;align-content:center;gap:8px;color:var(--soft);font:600 14px Fredoka,sans-serif}
+body[data-world=pink] .ph.empty{background:none}
+.ph.empty svg{width:34px;height:34px;opacity:.7}
+.ph .badge{position:absolute;left:10px;top:10px;background:rgba(10,10,20,.8);color:#fff;border-radius:999px;font:600 12px Fredoka,sans-serif;padding:6px 11px 6px 9px;display:inline-flex;gap:5px;align-items:center}
+.ph .badge svg{width:11px;height:11px}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cb h3{font:600 17px/1.2 Fredoka,sans-serif;letter-spacing:0}
+.cb small{color:var(--soft);font-size:13px;font-weight:700}
+.cb .row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.amt{margin:0;font:700 27px/1 Fredoka,sans-serif;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+body[data-world=pink] .amt{color:#d4146a}
+.amt span{font-size:.55em;margin-right:3px}
+.amt em{font-style:normal;font-size:.5em;display:block;color:var(--soft);font-weight:600;margin-bottom:2px}
+.add{border:0;min-height:44px;padding:0 14px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font:600 15px Fredoka,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,#000);white-space:nowrap}
+.add:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.add.in{background:#25d366;color:#05301a;box-shadow:0 3px 0 #128c3e}
+.add svg{width:16px;height:16px}
+.grid.rv .card{opacity:0;transform:translateY(18px)}
+.grid.rv .card.in{opacity:1;transform:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),translate .25s,box-shadow .25s}
+.cart .tot{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:4px 4px 0;font:600 18px Fredoka,sans-serif}
+.cart .tot b{font-size:26px}
+.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--acc)}30%{box-shadow:0 0 0 6px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 footer p{margin:0;color:var(--soft)}
@@ -203,7 +266,7 @@ footer p{margin:0;color:var(--soft)}
   .hero .wrap{gap:18px}
   .hero .wrap>div:first-child{display:contents}
   .hero h1{order:1}.hero .studio{order:2}.hero .lead{order:3;margin:0}.hero .pinfo{order:3}.hero .ctrl{order:4}.hero .feat{order:5;margin:0!important}.hero .order{order:6;margin-top:0}.hero .chips{order:7;margin-top:0}
-  .room{max-width:560px;margin:0 auto}
+  .roomwrap{max-width:560px;margin:0 auto;width:100%}
 }
 @media(max-width:600px){
   .top{gap:10px}.logo img{height:32px}
@@ -212,6 +275,12 @@ footer p{margin:0;color:var(--soft)}
   .lead{font-size:17px}
   .fab{min-height:50px;font-size:15px;padding:0 14px 0 12px}
   footer{padding-bottom:96px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cb{padding:10px 10px 12px}.cb h3{font-size:15px}
+  .cb .row{flex-direction:column;align-items:stretch;gap:8px}.amt{font-size:24px}
+  .ph .badge{left:6px;top:6px}
+  .pip{width:30%;border-radius:14px}.pip figcaption{font-size:11px;padding:4px 6px;left:4px;right:4px}
+  .cart li{grid-template-columns:1fr auto}.cart li>div:first-child{grid-column:1/-1}
   :root{--r:24px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -237,9 +306,9 @@ footer p{margin:0;color:var(--soft)}
   <div class="wrap">
     <div>
       <h1><span>Burgos Toys presenta</span>Mundo Blue</h1>
-      <p class="lead">Lanzador M416 3 en 1: dispara hidrogel, agua y burbujas. Elige qué sale del cañón y mira cómo moja tu pantalla.</p>
+      <p class="lead">Pistola X-30 3 en 1: dispara hidrogel, agua y burbujas. Elige qué sale del cañón y mira cómo moja tu pantalla.</p>
       <div class="ctrl">
-        <div class="seg" role="group" aria-label="Qué dispara el lanzador M416">
+        <div class="seg" role="group" aria-label="Qué dispara la pistola X-30">
           <button data-mode="gel" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#3aa0ff"/><circle cx="7.5" cy="7.5" r="2.2" fill="#fff" opacity=".8"/></svg>Hidrogel</button>
           <button data-mode="agua" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 2c3 4.5 6 7.6 6 10.6A6 6 0 0 1 4 12.6C4 9.6 7 6.5 10 2z" fill="#6fd3ff"/></svg>Agua</button>
           <button data-mode="burbujas" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="#e6a8ff" stroke-width="1.8"><circle cx="8" cy="11" r="5.5"/><circle cx="15" cy="5.5" r="3"/></svg>Burbujas</button>
@@ -248,12 +317,13 @@ footer p{margin:0;color:var(--soft)}
       </div>
       <ul class="feat" style="margin-top:22px"><li>Hidrogel, agua y burbujas</li><li>Tambor de gran capacidad</li><li>Batería recargable y cable USB</li><li>Bolsa de hidrogel</li></ul>
       <div class="chips" aria-label="Juguetes del Mundo Blue">
-        <button data-go="p-gatling">Gatling de agua</button><button data-go="p-axe">Espada hacha</button><button data-go="p-spin">Sable giratorio</button><button data-go="p-tank">Carro lanza hidrogel</button><button data-go="p-ball">Pelota giratoria</button><button data-go="p-squish">Kit squishy</button>
+        <button data-go="lista"><b>Lista de precios</b></button><button data-go="p-spin">Espada giratoria</button><button data-go="p-tank">Carro lanza hidrogel</button><button data-go="p-gatling">Gatling de agua</button><button data-go="p-axe">Espada hacha</button><button data-go="p-ball">Pelota giratoria</button><button data-go="p-squish">Squishy sorpresa</button>
       </div>
     </div>
     <div class="studio">
       <span class="floor"></span>
-      <div class="pwrap"><div class="kickw" id="gunKick"><img id="im-gun" src="img/gun-m416.webp" alt="Lanzador M416 3 en 1 color arena con mira y tambor negro" width="1301" height="1093"><canvas class="shine" data-for="im-gun"></canvas></div></div>
+      <div class="pwrap"><div class="kickw" id="gunKick"><img id="im-gun" src="img/gun-m416.webp" alt="Pistola 3 en 1 de hidrogel, agua y burbujas con mira y tambor" width="1301" height="1093"><canvas class="shine" data-for="im-gun"></canvas></div></div>
+      <figure class="pip" data-video="vid/pistola-x30.mp4" data-title="Pistola X-30 3 en 1" role="button" tabindex="0" aria-label="Ver el video real de la pistola X-30 con sonido"><video src="vid/pistola-x30.mp4" poster="img/pistola-x30.jpg" muted loop playsinline preload="metadata"></video><figcaption><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>Video real</figcaption></figure>
     </div>
   </div>
 </section>
@@ -270,9 +340,9 @@ footer p{margin:0;color:var(--soft)}
       </div>
       <div class="ctrl">
         <button class="btn" data-burst="pinkhero"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.2 6.3L19 10l-6.8 2.7L10 19l-2.2-6.3L1 10l6.8-2.7z"/></svg>Llenar de brillos</button>
-        <button class="btn ghost" data-go="p-dolls">Ver todas las muñecas</button>
+        <button class="btn ghost" data-go="lista">Ver todas con precio</button>
       </div>
-      <div class="chips"><button data-go="p-dolls">Bebé con muda de ropa</button><button data-go="p-stroller">Coche con muñeca</button><button data-go="p-squish">Kit squishy</button><button data-go="p-ball">Pelota giratoria</button></div>
+      <div class="chips"><button data-go="lista"><b>Lista de precios</b></button><button data-go="p-stroller">Muñeca con coche</button><button data-go="p-squish">Squishy sorpresa</button><button data-go="p-ball">Pelota giratoria</button></div>
     </div>
     <div class="studio">
       <span class="floor"></span>
@@ -286,12 +356,12 @@ footer p{margin:0;color:var(--soft)}
 <article class="band prod only-blue" id="p-gatling">
   <div class="wrap">
     <div class="info">
-      <h2>Gatling de agua M416</h2>
+      <h2>Gatling de agua RGB</h2>
       <p>Cañón rotativo transparente con asa superior y empuñadura curva. Llénalo y lanza chorros de agua en el patio, la piscina o la playa.</p>
       <ul class="feat"><li>Cañón múltiple giratorio</li><li>Cuerpo transparente</li><li>Asa de transporte</li></ul>
       <div class="ctrl"><button class="btn" data-hold="gatling"><svg viewBox="0 0 20 20"><path d="M10 2c3 4.5 6 7.6 6 10.6A6 6 0 0 1 4 12.6C4 9.6 7 6.5 10 2z" fill="currentColor"/></svg>Mantén para mojar</button></div>
     </div>
-    <div class="stage" data-fx="gatling"><canvas class="fx"></canvas><figure class="frame tilt"><img id="im-gatling" src="img/water-gatling.jpg" alt="Pistola gatling de agua M416 azul transparente lanzando un chorro de agua" width="1779" height="1800" loading="lazy"></figure></div>
+    <div class="stage" data-fx="gatling"><canvas class="fx"></canvas><figure class="frame tilt"><img id="im-gatling" src="img/water-gatling.jpg" alt="Pistola gatling de agua azul transparente lanzando un chorro de agua" width="1779" height="1800" loading="lazy"></figure></div>
   </div>
 </article>
 
@@ -299,7 +369,7 @@ footer p{margin:0;color:var(--soft)}
 <article class="band prod flip only-blue" id="p-axe">
   <div class="wrap">
     <div class="info">
-      <h2>Espada hacha 2 en 1</h2>
+      <h2>Espada hacha con luz y humo</h2>
       <p>Se transforma de hacha a espada. Lanza spray de agua desde la hoja y trae efectos de sonido. Viene en negro con azul (foto) y negro con rojo (video). Para mayores de 8 años.</p>
       <ul class="feat"><li>Forma hacha y forma espada</li><li>Azul o rojo</li><li>Spray de agua</li><li>Efectos de sonido</li><li>8+</li></ul>
       <div class="ctrl"><button class="btn" data-burst="axe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16c2-6 6-10 12-12M7 6h.01M12 14h.01M15 9h.01"/></svg>Lanzar spray</button></div>
@@ -320,8 +390,8 @@ footer p{margin:0;color:var(--soft)}
 <section class="band dark only-blue" id="p-spin">
   <div class="wrap">
     <div class="info">
-      <h2>Sable doble giratorio</h2>
-      <p>Dos hojas de luz unidas por un anillo central que gira como un spinner antiestrés. Color azul degradado, recargable, incluye cable de carga.</p>
+      <h2>Espada giratoria con luces</h2>
+      <p>Dos hojas de luz unidas por un anillo central que gira como un spinner. Cambia de colores mientras gira: mira el video real de noche. Recargable, incluye cable de carga.</p>
       <p class="speed" id="rpm" aria-live="off">0 rpm</p>
       <p class="note" style="margin:0 0 18px">Arrastra el sable en círculos para hacerlo girar.</p>
       <div class="ctrl">
@@ -329,9 +399,12 @@ footer p{margin:0;color:var(--soft)}
         <button class="btn ghost" id="bladeT" aria-pressed="true">Apagar hojas</button>
       </div>
     </div>
-    <div class="room" id="room" data-fx="spin" aria-label="Sable doble giratorio, arrástralo para girarlo" role="img">
+    <div class="roomwrap">
+    <div class="room" id="room" data-fx="spin" aria-label="Espada giratoria, arrástrala para girarla" role="img">
       <canvas class="fx"></canvas>
       <div class="hint">Arrastra para girar</div>
+    </div>
+    <figure class="pip" data-video="vid/espada-giratoria.mp4" data-title="Espada giratoria con luces" role="button" tabindex="0" aria-label="Ver el video real de la espada giratoria con sonido"><video src="vid/espada-giratoria.mp4" poster="img/espada-giratoria.jpg" muted loop playsinline preload="metadata"></video><figcaption><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>Video real</figcaption></figure>
     </div>
   </div>
 </section>
@@ -377,7 +450,7 @@ footer p{margin:0;color:var(--soft)}
 <article class="band prod flip only-pink" id="p-stroller">
   <div class="wrap">
     <div class="info">
-      <h2>Coche paseador con muñeca</h2>
+      <h2>Muñeca con coche</h2>
       <p>Coche de paseo rosado y celeste con capota estampada, y una muñeca bebé con vincha de lazo y enterizo de unicornio. Para mayores de 3 años.</p>
       <ul class="feat"><li>Muñeca incluida</li><li>Capota estampada</li><li>Ruedas grandes</li><li>3+</li></ul>
     </div>
@@ -392,7 +465,7 @@ footer p{margin:0;color:var(--soft)}
   <div class="wrap">
     <div class="info">
       <h2>Pelota giratoria antiestrés</h2>
-      <p>Presiona el botón superior y gira sobre su eje. Sus piezas encajan como rompecabezas. Se vende en exhibidor de 24 unidades. Para mayores de 3 años.</p>
+      <p>Presiona el botón superior y gira sobre su eje. Sus piezas encajan como rompecabezas. Elige con luz o sin luz. Para mayores de 3 años.</p>
       <div class="ctrl"><button class="btn" id="ballGo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v3.5h-3.5"/></svg>Hacerla girar</button></div>
     </div>
     <div class="stage" data-fx="ball"><canvas class="fx"></canvas><figure class="frame tilt" style="position:relative"><img id="im-ball" src="img/spinning-ball.jpg" alt="Pelota giratoria naranja con piezas amarillas girando, y exhibidor de 24 pelotas de colores" width="1800" height="1712" loading="lazy">
@@ -404,19 +477,33 @@ footer p{margin:0;color:var(--soft)}
 <article class="band prod" id="p-squish">
   <div class="wrap">
     <div class="info">
-      <h2>Kit squishy de 8 piezas</h2>
-      <p>Set sensorial con fresa, mochi, ajolote, unicornio, cubos y esfera con brillos. Suaves, relajantes y antiestrés. Aprieta la foto y suelta burbujas por toda la pantalla.</p>
-      <ul class="feat"><li>8 piezas</li><li>Suave y blandito</li><li>Antiestrés</li><li>3+</li></ul>
+      <h2>Squishy sorpresa</h2>
+      <p>Cada uno es una sorpresa: fresa, mochi, ajolote, unicornio, cubo o esfera con brillos. Suaves, relajantes y antiestrés. Aprieta la foto y suelta burbujas por toda la pantalla.</p>
+      <ul class="feat"><li>Modelo sorpresa</li><li>Suave y blandito</li><li>Antiestrés</li><li>3+</li></ul>
       <p class="note">Contiene piezas pequeñas: no apto para menores de 3 años.</p>
     </div>
-    <div class="stage" data-fx="squish"><canvas class="fx"></canvas><figure class="frame"><img class="tap" id="im-squish" src="img/squishy-kit.jpg" alt="Kit squishy de 8 piezas con caja" width="1800" height="1327" loading="lazy"></figure></div>
+    <div class="stage" data-fx="squish"><canvas class="fx"></canvas><figure class="frame"><img class="tap" id="im-squish" src="img/squishy-kit.jpg" alt="Squishies sorpresa: fresa, mochi, ajolote, unicornio, cubos y esfera" width="1800" height="1327" loading="lazy"></figure></div>
   </div>
 </article>
+
+<!-- price list: every toy of the world shown, with or without photo -->
+<section class="band shop" id="lista">
+  <div class="wrap">
+    <div class="shop-head">
+      <div><p class="kick">Lista de precios</p><h2>Todos los juguetes <span class="only-blue">Blue</span><span class="only-pink">Pink</span></h2></div>
+      <p><b id="gridN">0</b> juguetes. Precios en soles, por unidad. Toca <b>Agregar</b> y envía tu pedido por WhatsApp.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar por precio">
+      <button data-f="all" aria-pressed="true">Todos</button><button data-f="0-30" aria-pressed="false">Hasta S/ 30</button><button data-f="31-60" aria-pressed="false">S/ 31 a 60</button><button data-f="61-999" aria-pressed="false">Más de S/ 60</button>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </div>
+</section>
 
 <footer class="band">
   <div class="wrap">
     <img src="img/logo.png" alt="Burgos Toys" width="1070" height="473" style="height:56px;width:auto;background:#fff;border-radius:16px;padding:6px 14px">
-    <p>Catálogo 2026. Pide por WhatsApp al <a class="wa-foot" href="https://wa.me/51961065539" target="_blank" rel="noopener">961 065 539</a> y te confirmamos precio y stock.</p>
+    <p>Catálogo 2026. Precios en soles. Pide por WhatsApp al <a class="wa-foot" href="https://wa.me/51961065539" target="_blank" rel="noopener">961 065 539</a> y te confirmamos stock y entrega.</p>
   </div>
 </footer>
 
@@ -425,14 +512,16 @@ footer p{margin:0;color:var(--soft)}
   <form method="dialog">
     <h3 id="cartT">Tu pedido <button class="x" value="close" aria-label="Cerrar">×</button></h3>
     <ul id="cartList"></ul>
+    <p class="tot" id="cartTot" hidden>Total <b>S/ 0</b></p>
     <p class="empty" id="cartEmpty">Aún no agregas juguetes. Elige uno en el catálogo y toca <b>Agregar al pedido</b>.</p>
     <label>Tu nombre<input id="oName" autocomplete="name" placeholder="Ej. Ana"></label>
     <label>¿Dónde lo recibes?<input id="oPlace" autocomplete="address-level2" placeholder="Distrito o ciudad"></label>
     <label>Nota (opcional)<textarea id="oNote" rows="2" placeholder="Ej. es para regalo"></textarea></label>
     <a class="btn wa send" id="send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l2-6a9 9 0 1 1 4 4z" opacity=".25"/><path d="M3 12l18-8-6 17-3-7z"/></svg>Enviar pedido por WhatsApp</a>
-    <p class="fine">Se abre WhatsApp con tu pedido escrito, listo para enviar al 961 065 539. Te confirmamos precio y stock.</p>
+    <p class="fine">Se abre WhatsApp con tu pedido escrito, listo para enviar al 961 065 539. Te confirmamos stock y entrega.</p>
   </form>
 </dialog>
+<dialog class="vbox" id="vbox" aria-label="Video del juguete"><button class="x" id="vboxX" aria-label="Cerrar video">×</button><video id="vboxV" controls playsinline></video><p id="vboxT"></p></dialog>
 <canvas id="glass" aria-hidden="true"></canvas>
 <div class="wipe" id="wipe"></div>
 
@@ -750,83 +839,200 @@ img('im-squish').addEventListener('pointerdown', e => {
 /* ---------- order: pick, add, send the detailed list by WhatsApp ---------- */
 const WA = '51961065539';
 const SW = { Azul: '#2f7bff', Rojo: '#e8213a', Naranja: '#ff7a1a', Verde: '#9be22a', Amarillo: '#ffd21a', Morado: '#8a3fd6', 'Verde lima': '#6ccf2f' };
-const CATALOG = [
-  ['h-blue', 'Lanzador M416 3 en 1 (hidrogel, agua y burbujas)'],
-  ['p-gatling', 'Gatling de agua M416'],
-  ['p-axe', 'Espada hacha 2 en 1', 'Color', ['Azul', 'Rojo']],
-  ['p-spin', 'Sable doble giratorio'],
-  ['p-tank', 'Carro lanza hidrogel a control remoto azul ST-08'],
-  ['p-ball', 'Pelota giratoria antiestrés', 'Color', ['Naranja', 'Amarillo', 'Morado', 'Verde lima']],
-  ['p-squish', 'Kit squishy de 8 piezas'],
-  ['h-pink', 'Muñeca bebé Maymay Baby'],
-  ['p-outfit', 'Muñeca bebé con muda de ropa'],
-  ['p-stroller', 'Coche paseador con muñeca'],
+const fmt = n => 'S/ ' + (Number.isInteger(n) ? n : n.toFixed(2));
+/* every toy for sale. w: which world lists it (all = both). img empty = no photo yet: the card keeps an empty slot for it.
+   sec: the studio section that shows it in action. vid: its real video. o: options, a price on an option overrides p */
+const PRODUCTS = [
+  { id: 'x30', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 100, w: 'blue', img: 'img/pistola-x30.jpg', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
+  { id: 'giratoria', n: 'Espada giratoria con luces', p: 70, w: 'blue', img: 'img/espada-giratoria.jpg', cover: 1, sec: 'p-spin', vid: 'vid/espada-giratoria.mp4' },
+  { id: 'tank', n: 'Carro lanza hidrogel a control remoto', p: 45, w: 'blue', img: 'img/car-blue.webp', sec: 'p-tank' },
+  { id: 'gatling', n: 'Gatling de agua RGB', p: 32, w: 'blue', img: 'img/water-gatling.jpg', cover: 1, sec: 'p-gatling' },
+  { id: 'hacha', n: 'Espada hacha con luz y humo', p: 32, w: 'blue', img: 'img/axe-cut.webp', sec: 'p-axe', vid: 'vid/espada-hacha.mp4', o: [{ l: 'Color', v: [{ v: 'Azul' }, { v: 'Rojo' }] }] },
+  { id: 'laser-g', n: 'Espada láser LED telescópica grande', p: 32, w: 'blue' },
+  { id: 'laser-c', n: 'Espada láser LED telescópica chica', p: 28, w: 'blue' },
+  { id: 'friccion', n: 'Carro a fricción', c: '819-1', p: 10, w: 'blue' },
+  { id: 'dh2628b', n: 'Bebé con biberón y basin', c: 'DH2628B', p: 90, w: 'pink' },
+  { id: 'dh2628d', n: 'Bebé con accesorios', c: 'DH2628D', p: 90, w: 'pink' },
+  { id: 'dh2628c', n: 'Muñeca con basin', c: 'DH2628C', p: 90, w: 'pink' },
+  { id: 'dh2630a', n: 'Bebé Lovely', c: 'DH2630A', p: 90, w: 'pink' },
+  { id: 'dh2625', n: 'Muñeca sirena con basin', c: 'DH2625', p: 90, w: 'pink' },
+  { id: 'dh2610a', n: 'Muñeca con accesorios', c: 'DH2610A', p: 90, w: 'pink' },
+  { id: 'a908p', n: 'Muñeca con basin en caja', c: 'A908P', p: 85, w: 'pink' },
+  { id: 'maymay', n: 'Bebé May May', c: '203-63/5', p: 65, w: 'pink', img: 'img/doll-maymay.webp', sec: 'h-pink' },
+  { id: '88r1', n: 'Bebé Real Baby Lovely', c: '88R-1', p: 65, w: 'pink' },
+  { id: 'a666', n: 'Muñeca con basin y accesorios', c: 'A666-122', p: 60, w: 'pink' },
+  { id: 'coche', n: 'Muñeca con coche', c: '261-16', p: 48, w: 'pink', img: 'img/doll-stroller.webp', sec: 'p-stroller' },
+  { id: 'floral', n: 'Muñeca floral', c: 'SK173/D', p: 37, w: 'pink' },
+  { id: 'zr053a', n: 'Muñeca modelo ZR-053A', p: 35, w: 'pink' },
+  { id: 'pc2351', n: 'Muñeca modelo PC2351', p: 30, w: 'pink' },
+  { id: '5577', n: 'Muñeca modelo 5577', p: 29, w: 'pink' },
+  { id: 'hb001', n: 'Muñeca modelo HB001', p: 28, w: 'pink' },
+  { id: 's66661', n: 'Muñeca modelo S666-61', p: 27, w: 'pink' },
+  { id: 's66610', n: 'Muñeca modelo S666-10', p: 25, w: 'pink' },
+  { id: 'kk999', n: 'Muñeca modelo KK999', p: 25, w: 'pink' },
+  { id: '2006c', n: 'Muñeca en caja', c: '2006C', p: 23, w: 'pink' },
+  { id: 'sonaja', n: 'Sonaja con mordedor de agua', c: '3699-38', p: 20, w: 'pink' },
+  { id: 'pelota', n: 'Pelota giratoria antiestrés', p: 9, w: 'all', img: 'img/spinning-ball.jpg', cover: 1, sec: 'p-ball', o: [{ l: 'Versión', v: [{ v: 'Con luz', p: 9 }, { v: 'Sin luz', p: 8 }] }, { l: 'Color', v: [{ v: 'Naranja' }, { v: 'Amarillo' }, { v: 'Morado' }, { v: 'Verde lima' }] }] },
+  { id: 'squishy', n: 'Squishy sorpresa', p: 9, w: 'all', img: 'img/squishy-kit.jpg', cover: 1, sec: 'p-squish' },
+  { id: 'outfit', n: 'Muñeca bebé con muda de ropa', p: 0, w: '', sec: 'p-outfit' },
 ];
+const byId = Object.fromEntries(PRODUCTS.map(x => [x.id, x]));
+const lowest = x => x.o ? Math.min(...x.o.flatMap(g => g.v.map(v => v.p ?? x.p))) : x.p;
+const priceFor = (x, sel) => { let p = x.p; (x.o || []).forEach((g, i) => { const v = g.v.find(v => v.v === sel[i]); if (v && v.p != null) p = v.p; }); return p; };
+
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('bt-cart') || '[]'); } catch (e) {}
-const save = () => { try { localStorage.setItem('bt-cart', JSON.stringify(cart)); } catch (e) {} };
+try { cart = JSON.parse(localStorage.getItem('bt-cart2') || '[]').filter(x => byId[x.id]); } catch (e) {}
+const save = () => { try { localStorage.setItem('bt-cart2', JSON.stringify(cart)); } catch (e) {} };
 const qtyBox = (n, on) => { const q = document.createElement('div'); q.className = 'qty'; q.innerHTML = '<button type="button" aria-label="Uno menos">−</button><output>' + n + '</output><button type="button" aria-label="Uno más">+</button>'; const [m, p] = q.querySelectorAll('button'); m.onclick = () => on(-1); p.onclick = () => on(1); return q; };
 const waIcon = $('#fab svg').outerHTML;
-CATALOG.forEach(([id, name, vlabel, vars]) => {
-  const sec = document.getElementById(id); if (!sec) return;
+const plus = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>';
+const fab = $('#fab');
+function addToCart(x, variant, n) {
+  const price = priceFor(x, variant ? variant.split(' · ') : []);
+  const it = cart.find(c => c.id === x.id && c.variant === variant);
+  if (it) it.n += n; else cart.push({ id: x.id, name: x.s || x.n, variant, price, n });
+  save(); renderCart(); sfx.chime();
+  fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump');
+}
+const goTo = id => { const t = document.getElementById(id); if (!t) return; t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); const box = $('.order', t); if (box) { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } };
+
+/* the studio sections: price sticker, options and add button */
+PRODUCTS.filter(x => x.sec).forEach(x => {
+  const sec = document.getElementById(x.sec); if (!sec) return;
   const host = $('.info', sec) || $('.wrap > div', sec);
   const box = document.createElement('div'); box.className = 'order';
-  let variant = vars ? vars[0] : '', n = 1;
-  if (vars) {
-    const l = document.createElement('p'); l.className = 'lbl'; l.textContent = vlabel; box.appendChild(l);
-    const g = document.createElement('div'); g.className = 'opt'; g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', vlabel + ' de ' + name);
-    vars.forEach((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', i === 0); b.innerHTML = '<i style="background:' + (SW[v] || '#ccc') + '"></i>' + v;
-      b.onclick = () => { variant = v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); if (id === 'p-axe') pickAxe(v); };
-      g.appendChild(b); });
+  const sel = (x.o || []).map(g => g.v[0].v);
+  const pr = document.createElement('div'); pr.className = 'pr';
+  const showPrice = () => {
+    if (!x.p) { pr.classList.add('ask'); pr.innerHTML = '<b>Precio por WhatsApp</b>'; return; }
+    const p = priceFor(x, sel), b = pr.querySelector('b');
+    if (b) { b.innerHTML = '<small>S/</small>' + p; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+    else pr.innerHTML = '<b><small>S/</small>' + p + '</b><span>precio por unidad</span>';
+  };
+  showPrice(); box.appendChild(pr);
+  (x.o || []).forEach((grp, gi) => {
+    const l = document.createElement('p'); l.className = 'lbl'; l.textContent = grp.l; box.appendChild(l);
+    const g = document.createElement('div'); g.className = 'opt'; g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', grp.l + ' de ' + x.n);
+    grp.v.forEach((v, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', i === 0);
+      b.innerHTML = (SW[v.v] ? '<i style="background:' + SW[v.v] + '"></i>' : '') + v.v + (v.p != null ? ' · S/ ' + v.p : '');
+      if (!SW[v.v]) b.style.paddingLeft = '16px';
+      b.onclick = () => { sel[gi] = v.v; g.querySelectorAll('button').forEach(z => z.setAttribute('aria-checked', z === b)); if (x.id === 'hacha') pickAxe(v.v); if (v.p != null) showPrice(); };
+      g.appendChild(b);
+    });
     box.appendChild(g);
-  }
+  });
   const buy = document.createElement('div'); buy.className = 'buy';
+  let n = 1;
   const q = qtyBox(1, d => { n = Math.max(1, Math.min(99, n + d)); q.querySelector('output').textContent = n; });
   const add = document.createElement('button'); add.type = 'button'; add.className = 'btn wa'; add.innerHTML = waIcon + 'Agregar al pedido';
   add.onclick = () => {
-    const it = cart.find(x => x.name === name && x.variant === variant);
-    if (it) it.n += n; else cart.push({ name, variant, n });
-    save(); renderCart(); sfx.chime();
+    addToCart(x, sel.join(' · '), n);
     add.classList.add('done'); add.innerHTML = waIcon + '¡Agregado! Ver pedido';
     clearTimeout(add._t); add._t = setTimeout(() => { add.classList.remove('done'); add.innerHTML = waIcon + 'Agregar al pedido'; }, 2600);
     if (add.dataset.ready) openCart(); add.dataset.ready = 1; setTimeout(() => delete add.dataset.ready, 2600);
-    fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump');
   };
   buy.append(q, add); box.appendChild(buy);
   const chips = $('.chips', host); host.insertBefore(box, chips || null);
 });
-const fab = $('#fab'), dlg = $('#cart'), list = $('#cartList'), send = $('#send');
+
+/* the price list of the world on screen */
+const grid = $('#grid'), cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const play = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+let filt = 'all';
+const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+function renderGrid() {
+  const w = document.body.dataset.world;
+  const [lo, hi] = filt === 'all' ? [0, 1e9] : filt.split('-').map(Number);
+  const all = PRODUCTS.filter(x => x.p && (x.w === w || x.w === 'all'));
+  const items = all.filter(x => lowest(x) >= lo && lowest(x) <= hi).sort((a, b) => lowest(b) - lowest(a));
+  $('#gridN').textContent = all.length;
+  grid.innerHTML = ''; grid.classList.toggle('rv', !!io);
+  items.forEach((x, i) => {
+    const li = document.createElement('li'); li.className = 'card';
+    const ph = document.createElement(x.img ? 'button' : 'div');
+    if (x.img) {
+      ph.type = 'button'; ph.className = 'ph' + (x.cover ? ' cover' : ''); ph.setAttribute('aria-label', x.vid ? 'Ver el video de ' + x.n : 'Ver ' + x.n + ' en acción');
+      ph.innerHTML = '<img src="' + x.img + '" alt="" loading="lazy">' + (x.vid ? '<span class="badge">' + play + 'Video</span>' : '');
+      ph.onclick = () => x.vid ? openVid(x.vid, x.s || x.n) : goTo(x.sec);
+    } else { ph.className = 'ph empty'; ph.innerHTML = cam + '<span>Foto pronto</span>'; }
+    const cb = document.createElement('div'); cb.className = 'cb';
+    cb.innerHTML = '<h3></h3>' + (x.c ? '<small>Cód. ' + x.c + '</small>' : '') + '<div class="row"><p class="amt">' + (x.o && lowest(x) !== x.p ? '<em>desde</em>' : '') + '<span>S/</span>' + lowest(x) + '</p></div>';
+    cb.querySelector('h3').textContent = x.n;
+    const add = document.createElement('button'); add.type = 'button'; add.className = 'add'; add.dataset.id = x.id;
+    if (x.o) { add.innerHTML = 'Elegir ' + (x.o[0].l === 'Color' ? 'color' : 'opción'); add.onclick = () => goTo(x.sec); }
+    else add.onclick = () => { addToCart(x, '', 1); add.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 300 }); };
+    $('.row', cb).appendChild(add);
+    li.append(ph, cb); grid.appendChild(li);
+    if (io) { li.style.transitionDelay = Math.min(i % 4, 3) * 60 + 'ms'; io.observe(li); }
+  });
+  markCards();
+}
+function markCards() {
+  $$('.add[data-id]', grid).forEach(b => {
+    const x = byId[b.dataset.id]; if (x.o) return;
+    const n = cart.filter(c => c.id === x.id).reduce((a, c) => a + c.n, 0);
+    b.classList.toggle('in', n > 0);
+    b.innerHTML = n ? '✓ En tu pedido: ' + n : plus + 'Agregar';
+    b.setAttribute('aria-label', n ? x.n + ', ' + n + ' en tu pedido. Agregar uno más' : 'Agregar ' + x.n + ' al pedido');
+  });
+}
+$$('.filters button').forEach(b => b.addEventListener('click', () => { filt = b.dataset.f; $$('.filters button').forEach(z => z.setAttribute('aria-pressed', z === b)); renderGrid(); }));
+
+/* real videos: small reel plays muted on screen, opens big with sound */
+const vbox = $('#vbox'), vboxV = $('#vboxV');
+function openVid(src, title) {
+  vboxV.src = src; vboxV.muted = false; $('#vboxT').textContent = title + ' · video real';
+  if (vbox.showModal) vbox.showModal(); else vbox.setAttribute('open', '');
+  vboxV.play().catch(() => {});
+}
+vbox.addEventListener('close', () => { vboxV.pause(); vboxV.removeAttribute('src'); vboxV.load(); });
+$('#vboxX').addEventListener('click', () => vbox.close());
+vbox.addEventListener('click', e => { if (e.target === vbox) vbox.close(); });
+$$('.pip').forEach(f => {
+  const v = $('video', f), open = () => openVid(f.dataset.video, f.dataset.title);
+  f.addEventListener('click', open); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  if (!reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .3 }).observe(f);
+});
+
+/* the order, with prices and total, sent as text by WhatsApp */
+const dlg = $('#cart'), list = $('#cartList'), send = $('#send');
 const fields = ['#oName', '#oPlace', '#oNote'].map(q => $(q));
+const sum = () => cart.reduce((a, x) => a + x.n * x.price, 0);
 function message() {
   const [nm, pl, nt] = fields.map(f => f.value.trim());
   if (!cart.length) return 'Hola Burgos Toys, quiero información de su catálogo de juguetes.';
-  const lines = cart.map((x, i) => (i + 1) + '. ' + x.name + (x.variant ? ', color ' + x.variant : '') + ' x ' + x.n);
-  const total = cart.reduce((a, x) => a + x.n, 0);
-  const out = ['Hola Burgos Toys, quiero hacer este pedido:', '', ...lines, '', 'Total: ' + total + (total === 1 ? ' unidad' : ' unidades')];
+  const lines = cart.map((x, i) => (i + 1) + '. ' + x.name + (x.variant ? ' (' + x.variant + ')' : '') + ' x ' + x.n + ' = ' + fmt(x.n * x.price));
+  const units = cart.reduce((a, x) => a + x.n, 0);
+  const out = ['Hola Burgos Toys, quiero hacer este pedido:', '', ...lines, '', 'Total: ' + fmt(sum()) + ' (' + units + (units === 1 ? ' unidad)' : ' unidades)')];
   if (nm) out.push('Nombre: ' + nm);
   if (pl) out.push('Entrega en: ' + pl);
   if (nt) out.push('Nota: ' + nt);
-  out.push('', '¿Me confirman precio y disponibilidad? Gracias.');
+  out.push('', '¿Me confirman disponibilidad y entrega? Gracias.');
   return out.join('\n');
 }
 function renderCart() {
   const total = cart.reduce((a, x) => a + x.n, 0);
   $('#fabN').textContent = total;
   list.innerHTML = ''; $('#cartEmpty').hidden = cart.length > 0;
+  const tot = $('#cartTot'); tot.hidden = !cart.length; $('b', tot).textContent = fmt(sum());
   cart.forEach((x, i) => {
     const li = document.createElement('li');
-    const t = document.createElement('div'); t.innerHTML = '<b></b><small></small>'; t.querySelector('b').textContent = x.name; t.querySelector('small').textContent = x.variant ? 'Color ' + x.variant : 'Unidad';
+    const t = document.createElement('div'); t.innerHTML = '<b></b><small></small>'; t.querySelector('b').textContent = x.name;
+    t.querySelector('small').textContent = (x.variant ? x.variant + ' · ' : '') + fmt(x.price) + ' c/u' + (x.n > 1 ? ' · ' + fmt(x.price * x.n) : '');
     const q = qtyBox(x.n, d => { x.n = Math.max(1, Math.min(99, x.n + d)); save(); renderCart(); });
     const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = 'Quitar'; rm.onclick = () => { cart.splice(i, 1); save(); renderCart(); };
     li.append(t, q, rm); list.appendChild(li);
   });
   send.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(message());
+  markCards();
 }
 function openCart() { renderCart(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
 fab.addEventListener('click', openCart);
 fields.forEach(f => f.addEventListener('input', renderCart));
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 renderCart();
+
 
 function pickAxe(v) { $$('#p-axe [data-axe]').forEach(el => el.classList.toggle('pick', el.dataset.axe === v)); }
 pickAxe('Azul');
@@ -920,7 +1126,7 @@ const worldBg = { blue: '#0f2fa3', pink: '#ffd9e8' };
 function setWorld(w, from) {
   if (w !== 'blue' && w !== 'pink') w = 'blue';
   const apply = () => {
-    document.body.dataset.world = w; glass.clear();
+    document.body.dataset.world = w; glass.clear(); renderGrid();
     $$('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
     stages.forEach(s => s.size());
   };
