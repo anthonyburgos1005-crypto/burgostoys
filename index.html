@@ -233,12 +233,15 @@ body[data-world=pink] .ph.empty{background:var(--bg2)}
 .ph .badge.off{background:#8d1d33}
 .ph.empty svg{width:34px;height:34px;opacity:.7}
 .ph .badge{position:absolute;left:10px;top:10px;background:rgba(10,10,20,.8);color:#fff;border-radius:999px;font:600 12px Outfit,sans-serif;padding:6px 11px 6px 9px;display:inline-flex;gap:5px;align-items:center}
+.ph .badge.new{background:var(--acc);color:var(--acc-ink);padding:6px 11px}
 .ph .badge svg{width:11px;height:11px}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
 .cb h3{font:600 17px/1.2 Outfit,sans-serif;letter-spacing:0}
 .cb small{color:var(--soft);font-size:13px;font-weight:700}
 .cb .row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .amt{margin:0;font:700 27px/1 Outfit,sans-serif;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.ask{font-size:15px;line-height:1.2;white-space:normal}
+a.add{text-decoration:none;flex-shrink:0}
 .amt span{font-size:.55em;margin-right:3px}
 .amt em{font-style:normal;font-size:.5em;display:block;color:var(--soft);font-weight:600;margin-bottom:2px}
 .add{border:0;min-height:44px;padding:0 14px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font:600 15px Outfit,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
@@ -735,11 +738,13 @@ const SW = { Azul: '#2f7bff', Rojo: '#e8213a', Naranja: '#ff7a1a', Verde: '#9be2
 const fmt = n => 'S/ ' + (Number.isInteger(n) ? n : n.toFixed(2));
 /* every toy for sale. w: which world lists it (all = both). img empty = no photo yet: the card keeps an empty slot for it.
    sec: the studio section that shows it in action. vid: its real video. o: options, a price on an option overrides p.
-   k: category chip. out: 1 = sold out (the card stays, greyed, and cannot be added) */
+   k: category chip. out: 1 = sold out (the card stays, greyed, and cannot be added).
+   ask: 1 = no price yet: the card asks for it by WhatsApp instead of adding to the order. Set p and drop ask once there is a price. */
 const PRODUCTS = [
   { id: 'x30', k: 'Lanzadores', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 105, w: 'blue', img: 'img/pro-x30.webp', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
   { id: 'giratoria', k: 'Espadas', n: 'Espada giratoria con luces', p: 73, w: 'blue', img: 'img/pro-giratoria.webp', cover: 1, sec: 'p-spin', vid: 'vid/espada-giratoria.mp4' },
   { id: 'tank', k: 'Carros', n: 'Carro lanza hidrogel a control remoto', p: 48, w: 'blue', img: 'img/pro-tank.webp', cover: 1, sec: 'p-tank' },
+  { id: 'pistola-dino', k: 'Lanzadores', n: 'Pistola de agua eléctrica con tanque de dinosaurio', ask: 1, isNew: 1, w: 'blue', img: 'img/pro-dino.webp', cover: 1 },
   { id: 'gatling', k: 'Lanzadores', n: 'Gatling de agua RGB', p: 35, w: 'blue', img: 'img/pro-gatling.webp', cover: 1, sec: 'p-gatling' },
   { id: 'hacha', k: 'Espadas', n: 'Espada hacha con luz y humo', p: 35, w: 'blue', img: 'img/pro-hacha.webp', cover: 1, sec: 'p-axe', vid: 'vid/espada-hacha.mp4', o: [{ l: 'Color', v: [{ v: 'Azul' }, { v: 'Rojo' }] }] },
   { id: 'laser-g', k: 'Espadas', n: 'Espada láser LED telescópica grande', p: 35, w: 'blue', img: 'img/pro-saber.webp', cover: 1 },
@@ -757,12 +762,16 @@ const PRODUCTS = [
   { id: 'a666', k: 'Muñecas', n: 'Muñeca con basin y accesorios', c: 'A666-122', p: 63, w: 'pink' },
   { id: 'coche', k: 'Muñecas', n: 'Muñeca con coche', c: '261-16', p: 51, w: 'pink', img: 'img/doll-stroller.webp', sec: 'p-stroller' },
   { id: 'floral', k: 'Muñecas', n: 'Muñeca floral', c: 'SK173/D', p: 40, w: 'pink' },
+  { id: 'belinda-perrito', k: 'Muñecas', n: 'Muñeca Belinda con su perrito', ask: 1, isNew: 1, w: 'pink', img: 'img/pro-perrito.webp', cover: 1 },
+  { id: 'belinda-trio', k: 'Muñecas', n: 'Belinda Fashion 3 en 1: muñeca, niña y chico', ask: 1, isNew: 1, w: 'pink', img: 'img/pro-trio.webp', cover: 1 },
+  { id: 'belinda-ropa', k: 'Muñecas', n: 'Muñeca Belinda Fashion con mucha ropa, corona y collar', ask: 1, isNew: 1, w: 'pink', img: 'img/pro-ropa.webp', cover: 1 },
+  { id: 'emily', k: 'Muñecas', n: 'Muñeca Emily Butterfly, hada con alas', ask: 1, isNew: 1, w: 'pink', img: 'img/pro-emily.webp', cover: 1 },
   { id: 'zr053a', k: 'Muñecas', n: 'Muñeca modelo ZR-053A', p: 38, w: 'pink' },
-  { id: 'pc2351', k: 'Muñecas', n: 'Familia Beauty con bebés', c: 'PC2351', p: 33, w: 'pink', img: 'img/muneca-pc2351.webp' },
+  { id: 'pc2351', k: 'Muñecas', n: 'Familia Beauty: mamá embarazada, papá y 3 bebés', s: 'Familia Beauty', c: 'PC2351', p: 33, w: 'pink', img: 'img/pro-familia.webp', cover: 1 },
   { id: '5577', k: 'Muñecas', n: 'Muñeca modelo 5577', p: 32, w: 'pink' },
-  { id: 'hb001', k: 'Muñecas', n: 'Muñeca Belinda con set escolar', c: 'HB001', p: 31, w: 'pink', img: 'img/muneca-hb001.webp' },
+  { id: 'hb001', k: 'Muñecas', n: 'Muñeca Belinda profesora con alumna', s: 'Belinda profesora', c: 'HB001', p: 31, w: 'pink', img: 'img/pro-profesora.webp', cover: 1 },
   { id: 's66661', k: 'Muñecas', n: 'Muñeca modelo S666-61', p: 30, w: 'pink' },
-  { id: 's66610', k: 'Muñecas', n: 'Muñeca Belinda Fashion con vestidos y corona', c: 'S666-10', p: 25, w: 'pink', img: 'img/muneca-s66610.webp' },
+  { id: 's66610', k: 'Muñecas', n: 'Muñeca Belinda Fashion con hermanita, corona y zapatera', s: 'Belinda con hermanita y corona', c: 'S666-10', p: 25, w: 'pink', img: 'img/pro-corona.webp', cover: 1 },
   { id: 'kk999', k: 'Muñecas', n: 'Muñeca modelo KK999', p: 25, w: 'pink' },
   { id: '2006c', k: 'Muñecas', n: 'Muñeca en caja', c: '2006C', p: 25, w: 'pink' },
   { id: 'sonaja', k: 'Bebés', n: 'Sonaja con mordedor de agua', c: '3699-38', p: 22, w: 'pink' },
@@ -839,7 +848,7 @@ const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCas
 const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
 function renderGrid() {
   const w = document.body.dataset.world;
-  const all = PRODUCTS.filter(x => x.p && (x.w === w || x.w === 'all'));
+  const all = PRODUCTS.filter(x => (x.p || x.ask) && (x.w === w || x.w === 'all'));
   const cats = ['Todos', ...new Set(all.map(x => x.k))];
   $('#cats').replaceChildren(...cats.map(c => {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', c === cat);
@@ -848,7 +857,7 @@ function renderGrid() {
   }));
   const words = plain($('#q').value).split(/\s+/).filter(Boolean), by = $('#sort').value;
   const items = all.filter(x => (cat === 'Todos' || x.k === cat) && words.every(t => plain(x.n + ' ' + (x.c || '') + ' ' + x.k).includes(t)))
-    .sort((a, b) => by === 'menor' ? lowest(a) - lowest(b) : by === 'mayor' ? lowest(b) - lowest(a) : !!a.out - !!b.out || !!b.img - !!a.img || lowest(b) - lowest(a));
+    .sort((a, b) => by === 'menor' || by === 'mayor' ? !!a.ask - !!b.ask || (by === 'menor' ? 1 : -1) * ((lowest(a) || 0) - (lowest(b) || 0)) : !!a.out - !!b.out || !!b.img - !!a.img || !!b.isNew - !!a.isNew || lowest(b) - lowest(a));
   $('#none').hidden = items.length > 0;
   $('#gridN').textContent = all.length;
   grid.innerHTML = ''; grid.classList.toggle('rv', !!io);
@@ -857,13 +866,14 @@ function renderGrid() {
     const ph = document.createElement(x.img ? 'button' : 'div');
     if (x.img) {
       ph.type = 'button'; ph.className = 'ph' + (x.cover ? ' cover' : ''); ph.setAttribute('aria-label', x.vid ? 'Ver el video de ' + x.n : x.sec ? 'Ver ' + x.n + ' en acción' : 'Ver la foto grande de ' + x.n);
-      ph.innerHTML = '<img src="' + x.img + '" alt="" loading="lazy">' + (x.out ? '<span class="badge off">Agotado</span>' : x.vid ? '<span class="badge">' + play + 'Video</span>' : '');
+      ph.innerHTML = '<img src="' + x.img + '" alt="" loading="lazy">' + (x.out ? '<span class="badge off">Agotado</span>' : x.vid ? '<span class="badge">' + play + 'Video</span>' : x.isNew ? '<span class="badge new">Nuevo</span>' : '');
       ph.onclick = () => x.vid ? openVid(x.vid, x.s || x.n) : x.sec ? goTo(x.sec) : openImg(x.img, x.n);
     } else { ph.className = 'ph empty'; ph.innerHTML = cam + '<span>Foto pronto</span>'; }
     const cb = document.createElement('div'); cb.className = 'cb';
-    cb.innerHTML = '<h3></h3>' + (x.c ? '<small>Cód. ' + x.c + '</small>' : '') + '<div class="row"><p class="amt">' + (x.o && lowest(x) !== x.p ? '<em>desde</em>' : '') + '<span>S/</span>' + lowest(x) + '</p></div>';
+    cb.innerHTML = '<h3></h3>' + (x.c ? '<small>Cód. ' + x.c + '</small>' : '') + '<div class="row"><p class="amt' + (x.ask ? ' ask">Precio por WhatsApp' : '">' + (x.o && lowest(x) !== x.p ? '<em>desde</em>' : '') + '<span>S/</span>' + lowest(x)) + '</p></div>';
     cb.querySelector('h3').textContent = x.n;
-    const add = document.createElement('button'); add.type = 'button'; add.className = 'add'; add.dataset.id = x.id;
+    const add = document.createElement(x.ask ? 'a' : 'button'); add.className = 'add'; if (!x.ask) { add.type = 'button'; add.dataset.id = x.id; }
+    if (x.ask) { add.textContent = 'Consultar'; add.setAttribute('aria-label', 'Consultar el precio de ' + x.n + ' por WhatsApp'); add.target = '_blank'; add.rel = 'noopener'; add.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola Burgos Toys, quiero saber el precio de: ' + x.n + '.'); } else
     if (x.out) { add.disabled = true; add.textContent = 'Agotado'; }
     else if (x.o) { add.innerHTML = 'Elegir ' + (x.o[0].l === 'Color' ? 'color' : 'opción'); add.onclick = () => goTo(x.sec); }
     else add.onclick = () => { addToCart(x, '', 1); add.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 300 }); };
