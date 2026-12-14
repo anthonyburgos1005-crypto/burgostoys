@@ -4,25 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo Burgos Toys</title>
-<meta name="claude:search" content="Catálogo web animado de la juguetería Burgos Toys, con un Mundo Blue y un Mundo Pink. Cada juguete aparece en un estudio fotográfico vivo: lanzadores que mojan la pantalla con agua, hidrogel y burbujas, un sable doble que gira al arrastrarlo, carros lanza hidrogel y una colección de muñecas bebé. Estilo de vitrina de juguetería con colores intensos y formas redondeadas.">
+<meta name="claude:search" content="Catálogo web de la juguetería Burgos Toys, con un Mundo Blue y un Mundo Pink. Primero muestra la lista de juguetes con foto, precio, buscador y categorías; luego, los destacados con video y movimiento. El pedido se arma en la página y se envía por WhatsApp.">
+<meta name="description" content="Juguetes con precio en soles. Arma tu pedido y envíalo por WhatsApp al 961 065 539.">
+<meta property="og:title" content="Catálogo Burgos Toys"><meta property="og:description" content="Juguetes con precio en soles. Pide por WhatsApp al 961 065 539.">
+<meta property="og:image" content="https://anthonyburgos1005-crypto.github.io/burgostoys/img/logo.png"><meta property="og:url" content="https://anthonyburgos1005-crypto.github.io/burgostoys/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion: a toy shop window for children and their parents, bright but uncluttered
-   IDEA   a lit photo studio behind shop glass; the toys fire at the glass and it gets wet (water, gel, bubbles, mist)
-   PICTURE each toy cut out on its own studio sweep; particles leave the muzzles and land on a full-screen glass layer
-   COLOUR Blue world: logo cobalt ground, white ink, sunflower accent. Pink world: blush ground, plum ink, hot pink accent
-   TYPE   Fredoka (rounded, like the logo) + Nunito
-   LAYOUT hero = name + controls left, studio right; then one wide studio per toy, alternating; phone stacks title, picture, controls */
-:root{--r:34px}
-body[data-world=blue]{color-scheme:dark;--bg:#0f2fa3;--bg2:#0a2380;--panel:#163bbd;--ink:#fff;--soft:#c9d6ff;--acc:#ffc61a;--acc-ink:#1b1300;--line:rgba(255,255,255,.16);--st1:#4a7cff;--st2:#1638b4}
-body[data-world=pink]{color-scheme:light;--bg:#ffd9e8;--bg2:#ffc3dc;--panel:#fff0f6;--ink:#4a0b31;--soft:#7d3a62;--acc:#ff2e83;--acc-ink:#fff;--line:rgba(74,11,49,.14);--st1:#fffafc;--st2:#ffc4dc}
+/* A toy shop catalogue: the price list comes first on white, then each star toy in its own studio.
+   Motion stays inside each studio (shots, spin, video, light sweep); nothing covers the screen. */
+:root{--r:22px}
+body[data-world=blue]{color-scheme:dark;--bg:#0d2a8c;--bg2:#0a2172;--panel:#15379f;--ink:#fff;--soft:#c9d6ff;--acc:#ffc61a;--acc-ink:#1b1300;--line:rgba(255,255,255,.16);--st1:#3f6ee6;--st2:#14339c}
+body[data-world=pink]{color-scheme:light;--bg:#fdeaf2;--bg2:#fadce8;--panel:#fff;--ink:#3b0f29;--soft:#704059;--acc:#d81b6a;--acc-ink:#fff;--line:rgba(74,11,49,.14);--st1:#fff;--st2:#f7c9dc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;transition:background-color .5s}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .5s}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Outfit,Figtree,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px);overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto}
@@ -32,32 +31,33 @@ body[data-world=blue] .only-pink,body[data-world=pink] .only-blue{display:none!i
 .logo{background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .logo img{height:40px;width:auto}
 .switch{margin-left:auto;display:flex;background:var(--bg2);border-radius:999px;padding:4px;gap:4px}
-.switch button{border:0;background:none;min-height:44px;padding:0 20px;border-radius:999px;font:600 17px Fredoka,sans-serif;display:flex;align-items:center;gap:8px}
+.switch button{border:0;background:none;min-height:44px;padding:0 20px;border-radius:999px;font:600 17px Outfit,sans-serif;display:flex;align-items:center;gap:8px}
 .switch button i{width:14px;height:14px;border-radius:50%;display:block}
 .switch [data-w=blue] i{background:#3a6bff;box-shadow:0 0 0 2px #fff}
 .switch [data-w=pink] i{background:#ff5fa2;box-shadow:0 0 0 2px #fff}
 .switch button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .snd{border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;display:flex;gap:8px;align-items:center}
-.snd svg{width:18px;height:18px}
+.snd svg,.wa-top svg{width:18px;height:18px}
+.wa-top{background:#25d366;color:#05301a;border-radius:999px;min-height:44px;padding:0 18px 0 14px;font-weight:700;display:flex;gap:8px;align-items:center;text-decoration:none;white-space:nowrap}
 .snd[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 .hero{position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:2}
-.hero h1{font-size:clamp(52px,8vw,104px);font-weight:700}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:700}
 .hero h1 span{display:block;font-size:.42em;font-weight:600;color:var(--soft);letter-spacing:0;margin-bottom:10px}
 .lead{font-size:19px;color:var(--soft);max-width:30em;margin:18px 0 26px}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,40px)}
 .chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px}
 .chips button:hover{border-color:var(--acc)}
-.name{font:700 clamp(26px,2.6vw,34px)/1.1 Fredoka,sans-serif;margin:0 0 6px}
+.name{font:700 clamp(26px,2.6vw,34px)/1.1 Outfit,sans-serif;margin:16px 0 6px}
 
-.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--bg2);padding:5px;border-radius:22px}
-.seg button,.btn{border:0;min-height:46px;padding:0 18px;border-radius:18px;background:none;font:600 16px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:9px;transition:transform .15s;user-select:none;-webkit-user-select:none}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--bg2);padding:5px;border-radius:16px}
+.seg button,.btn{border:0;min-height:46px;padding:0 18px;border-radius:12px;background:none;font:600 16px Outfit,sans-serif;display:inline-flex;align-items:center;gap:9px;transition:transform .15s;user-select:none;-webkit-user-select:none}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.btn{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.btn{background:var(--acc);color:var(--acc-ink);}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .seg svg,.btn svg{width:18px;height:18px;flex:none}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -93,21 +93,21 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 
 /* sword-axe: studio photo + real video side by side */
 .duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:center}
-.reel{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:560/752;background:#000;box-shadow:0 0 0 4px #fff,0 24px 50px -18px rgba(0,0,0,.6);transform:rotate(2.5deg)}
+.reel{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:560/752;background:#000;box-shadow:0 0 0 4px #fff,0 24px 50px -18px rgba(0,0,0,.6)}
 .reel video{width:100%;height:100%;object-fit:cover;display:block}
 .reel figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.reel .live{background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 12px 5px 24px;font:600 13px Fredoka,sans-serif;position:relative}
+.reel .live{background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 12px 5px 24px;font:600 13px Outfit,sans-serif;position:relative}
 .reel .live::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#ff3b5c;animation:blink 1.2s infinite}
-.vsnd{border:0;background:#fff;color:#111;border-radius:999px;min-height:40px;padding:0 12px;font:700 13px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.vsnd{border:0;background:#fff;color:#111;border-radius:999px;min-height:40px;padding:0 12px;font:700 13px Outfit,sans-serif;display:inline-flex;align-items:center;gap:6px}
 .vsnd svg{width:16px;height:16px}
 .vsnd[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 @media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:10px}.reel{border-radius:18px}.reel .live{display:none}}
 
-.ctag{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border-radius:999px;padding:4px 10px 4px 6px;font:600 13px Fredoka,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ctag{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border-radius:999px;padding:4px 10px 4px 6px;font:600 13px Outfit,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .ctag i{width:14px;height:14px;border-radius:50%}
 .duo>[data-axe]{transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .35s}
 .duo>.studio.pick{box-shadow:0 0 0 4px #2f7bff,0 0 30px rgba(47,123,255,.6)}
-.duo>.reel.pick{box-shadow:0 0 0 4px #e8213a,0 0 30px rgba(232,33,58,.6);transform:rotate(2.5deg) scale(1.03)}
+.duo>.reel.pick{box-shadow:0 0 0 4px #e8213a,0 0 30px rgba(232,33,58,.6);transform:scale(1.02)}
 
 /* tank arena: night stage, spotlight, perspective floor, glowing turntable in the chosen colour */
 .arena{--glow:#2fb8ff;position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:linear-gradient(#0c1d63,#050b2e 62%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -20px rgba(0,0,0,.6);transition:--glow .4s}
@@ -116,25 +116,24 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 .arena .disc{position:absolute;left:14%;right:14%;bottom:9%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,.25) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 80%,#fff),0 0 26px 6px color-mix(in srgb,var(--glow) 65%,transparent),inset 0 0 30px color-mix(in srgb,var(--glow) 40%,transparent);transition:box-shadow .5s}
 .carbox{position:absolute;left:8%;right:8%;bottom:12%;aspect-ratio:1422/1016;animation:idle 1.6s ease-in-out infinite}
 .carbox img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s,transform .5s cubic-bezier(.2,1.3,.4,1),filter .35s;filter:brightness(1.08) drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 16px color-mix(in srgb,var(--glow) 55%,transparent))}
-.arena .tag{position:absolute;left:5%;top:5%;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 14px 6px 30px;font:600 15px Fredoka,sans-serif}
+.arena .tag{position:absolute;left:5%;top:5%;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 14px 6px 30px;font:600 15px Outfit,sans-serif}
 .arena .tag::before{content:"";position:absolute;left:11px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow)}
 .carbox.kick{animation:kick .16s ease-out}
 
 /* order picker + WhatsApp cart */
 .order{display:grid;gap:12px;margin-top:20px;padding:16px;border-radius:22px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
-.order .lbl{font:600 14px Fredoka,sans-serif;color:var(--soft);margin:0 0 -4px}
+.order .lbl{font:600 14px Outfit,sans-serif;color:var(--soft);margin:0 0 -4px}
 .opt{display:flex;flex-wrap:wrap;gap:8px}
-.opt button{border:0;min-height:44px;padding:0 16px 0 10px;border-radius:999px;background:var(--bg2);font:600 15px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:8px;box-shadow:inset 0 0 0 2px transparent}
+.opt button{border:0;min-height:44px;padding:0 16px 0 10px;border-radius:999px;background:var(--bg2);font:600 15px Outfit,sans-serif;display:inline-flex;align-items:center;gap:8px;box-shadow:inset 0 0 0 2px transparent}
 .opt button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
 .opt button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 .buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .qty{display:inline-flex;align-items:center;background:var(--bg2);border-radius:18px}
-.qty button{border:0;background:none;width:44px;height:46px;font:700 22px Fredoka,sans-serif}
-.qty output{min-width:28px;text-align:center;font:700 18px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
-.btn.wa,.fab{background:#25d366;color:#05301a;box-shadow:0 4px 0 #128c3e}
-.btn.wa:active{box-shadow:0 1px 0 #128c3e}
+.qty button{border:0;background:none;width:44px;height:46px;font:700 22px Outfit,sans-serif}
+.qty output{min-width:28px;text-align:center;font:700 18px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.btn.wa,.fab{background:#25d366;color:#05301a}
 .btn.wa.done{background:#fff;color:#0d7a35}
-.fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:45;border:0;border-radius:999px;min-height:56px;padding:0 20px 0 16px;font:700 17px Fredoka,sans-serif;display:flex;align-items:center;gap:10px}
+.fab{box-shadow:0 8px 24px rgba(0,0,0,.28);position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:45;border:0;border-radius:999px;min-height:56px;padding:0 20px 0 16px;font:700 17px Outfit,sans-serif;display:flex;align-items:center;gap:10px}
 .fab svg,.btn.wa svg{width:22px;height:22px}
 .fab b{background:#05301a;color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
 .fab.bump{animation:squish .6s cubic-bezier(.3,1.6,.5,1)}
@@ -154,7 +153,6 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 .cart input:focus,.cart textarea:focus{outline:none;border-color:#25d366}
 .cart .send{justify-content:center;text-decoration:none;min-height:54px;font-size:18px}
 .cart .fine{margin:0;color:#6a6585;font-size:13px;text-align:center}
-.wa-foot{color:inherit;font-weight:800}
 
 /* spinner room (unchanged) */
 .dark{background:#070d24;color:#fff;--soft:#b9c6ef;--panel:#111b3f;--line:rgba(255,255,255,.14);--bg2:#0d1636}
@@ -171,7 +169,7 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 .blade.b{top:96%}
 .room.off .blade{height:0;opacity:0}
 .hint{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-weight:700;font-size:14px;color:#b9c6ef;pointer-events:none}
-.speed{font:700 clamp(40px,5vw,64px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.speed{font:700 clamp(40px,5vw,64px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px}
 
 .rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rings path{fill:none;stroke-linecap:round}
@@ -184,17 +182,17 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 
 /* price sticker in each studio section */
 .pr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pr b{font:700 clamp(30px,3.4vw,40px)/1 Fredoka,sans-serif;letter-spacing:-.02em;background:var(--acc);color:var(--acc-ink);padding:8px 18px 9px;border-radius:18px;transform:rotate(-2.5deg);box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000);font-variant-numeric:tabular-nums}
+.pr b{font:700 clamp(30px,3.4vw,40px)/1 Outfit,sans-serif;letter-spacing:-.02em;background:var(--acc);color:var(--acc-ink);padding:8px 16px 9px;border-radius:12px;font-variant-numeric:tabular-nums}
 .pr b small{font-size:.52em;margin-right:5px;font-weight:600}
 .pr span{font-size:14px;color:var(--soft);font-weight:700}
-.pr.ask b{font-size:20px;transform:none}
+.pr.ask b{font-size:20px}
 .pr b.pop{animation:squish .5s cubic-bezier(.3,1.6,.5,1)}
 
 /* real videos: a small reel on the studio that opens big with sound */
-.pip{position:absolute;right:2%;bottom:3%;z-index:4;width:min(27%,170px);aspect-ratio:9/16;margin:0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #fff,0 18px 40px -12px rgba(0,0,0,.6);transform:rotate(3deg);cursor:pointer;transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
-.pip:hover{transform:rotate(0) scale(1.05)}
+.pip{position:absolute;right:2%;bottom:3%;z-index:4;width:min(27%,170px);aspect-ratio:9/16;margin:0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #fff,0 18px 40px -12px rgba(0,0,0,.6);cursor:pointer;transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
+.pip:hover{transform:scale(1.04)}
 .pip video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.pip figcaption{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;font:600 12px Fredoka,sans-serif;padding:5px 8px;white-space:nowrap;display:flex;gap:6px;justify-content:center;align-items:center}
+.pip figcaption{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;font:600 12px Outfit,sans-serif;padding:5px 8px;white-space:nowrap;display:flex;gap:6px;justify-content:center;align-items:center}
 .pip figcaption svg{width:12px;height:12px}
 .roomwrap{position:relative}
 .roomwrap .pip{right:0;bottom:0}
@@ -202,46 +200,53 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 .vbox::backdrop{background:rgba(5,8,30,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .vbox img{width:100%;max-height:80dvh;object-fit:contain;border-radius:24px;background:#fff;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .vbox video{width:100%;max-height:80dvh;border-radius:24px;background:#000;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.vbox p{color:#fff;text-align:center;font:600 17px Fredoka,sans-serif;margin:12px 0 0}
+.vbox p{color:#fff;text-align:center;font:600 17px Outfit,sans-serif;margin:12px 0 0}
 .vbox .x{position:absolute;top:-12px;right:-8px;z-index:2;border:0;background:#fff;color:#111;border-radius:50%;width:44px;height:44px;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 
 /* price list: every toy of the world, with or without photo */
-.shop{background:var(--bg2)}
+.shop{--bg:#fff;--bg2:#eef1f8;--panel:#fff;--ink:#141a38;--soft:#5a607c;--line:#dfe3ee;--acc:#1d47cf;--acc-ink:#fff;background:#fff;color:var(--ink);color-scheme:light}
+body[data-world=pink] .shop{--bg2:#faeaf1;--ink:#33101f;--soft:#75505f;--line:#f0dce5;--acc:#d81b6a}
 .shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}
-.shop-head h2{font-size:clamp(38px,5vw,64px)}
-.shop-head .kick{font:600 15px Fredoka,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.shop-head h2{font-size:clamp(32px,4vw,48px)}
 .shop-head p{margin:0;color:var(--soft);max-width:26em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input,.tools select{font:inherit;font-size:16px;color:inherit;background:var(--bg2);border:1px solid transparent;border-radius:12px;min-height:46px;padding:0 14px}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 200px}
+.none{margin:8px 0 0;color:var(--soft)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.filters button{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:44px;padding:0 16px;font:600 15px Fredoka,sans-serif}
+.filters button span{opacity:.65;margin-left:6px;font-weight:500}
+.filters button{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:44px;padding:0 16px;font:600 15px Outfit,sans-serif}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:var(--panel);border-radius:24px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;overflow:hidden;transition:translate .25s,box-shadow .25s}
+.card{background:var(--panel);border-radius:16px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;overflow:hidden;transition:translate .25s,box-shadow .25s}
 .card:hover{translate:0 -4px;box-shadow:0 0 0 1px var(--line),0 18px 30px -18px rgba(0,0,0,.45)}
-.ph{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;display:block;width:100%;background:radial-gradient(110% 85% at 50% 32%,#fff,#c3d3ff 75%);overflow:hidden;cursor:pointer}
-body[data-world=pink] .ph{background:radial-gradient(110% 85% at 50% 32%,#fff,#ffd3e5 75%)}
+.ph{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;display:block;width:100%;background:radial-gradient(110% 85% at 50% 32%,#fff,#e3e9f8 80%);overflow:hidden;cursor:pointer}
+body[data-world=pink] .ph{background:radial-gradient(110% 85% at 50% 32%,#fff,#fbe3ed 80%)}
 .ph img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .ph.cover img{object-fit:cover;padding:0}
 .card:hover .ph img{transform:scale(1.05)}
-.ph.empty{cursor:default;background:none;width:auto;margin:10px 10px 0;border:2px dashed var(--line);border-radius:18px;display:grid;place-items:center;align-content:center;gap:8px;color:var(--soft);font:600 14px Fredoka,sans-serif}
-body[data-world=pink] .ph.empty{background:none}
+.ph.empty{cursor:default;background:var(--bg2);display:grid;place-items:center;align-content:center;gap:8px;color:var(--soft);font:600 14px Outfit,sans-serif}
+body[data-world=pink] .ph.empty{background:var(--bg2)}
+.card.out .ph img{filter:grayscale(1);opacity:.5}
+.ph .badge.off{background:#8d1d33}
 .ph.empty svg{width:34px;height:34px;opacity:.7}
-.ph .badge{position:absolute;left:10px;top:10px;background:rgba(10,10,20,.8);color:#fff;border-radius:999px;font:600 12px Fredoka,sans-serif;padding:6px 11px 6px 9px;display:inline-flex;gap:5px;align-items:center}
+.ph .badge{position:absolute;left:10px;top:10px;background:rgba(10,10,20,.8);color:#fff;border-radius:999px;font:600 12px Outfit,sans-serif;padding:6px 11px 6px 9px;display:inline-flex;gap:5px;align-items:center}
 .ph .badge svg{width:11px;height:11px}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
-.cb h3{font:600 17px/1.2 Fredoka,sans-serif;letter-spacing:0}
+.cb h3{font:600 17px/1.2 Outfit,sans-serif;letter-spacing:0}
 .cb small{color:var(--soft);font-size:13px;font-weight:700}
 .cb .row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.amt{margin:0;font:700 27px/1 Fredoka,sans-serif;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
-body[data-world=pink] .amt{color:#d4146a}
+.amt{margin:0;font:700 27px/1 Outfit,sans-serif;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
 .amt span{font-size:.55em;margin-right:3px}
 .amt em{font-style:normal;font-size:.5em;display:block;color:var(--soft);font-weight:600;margin-bottom:2px}
-.add{border:0;min-height:44px;padding:0 14px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font:600 15px Fredoka,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,#000);white-space:nowrap}
-.add:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000)}
-.add.in{background:#25d366;color:#05301a;box-shadow:0 3px 0 #128c3e}
+.add{border:0;min-height:44px;padding:0 14px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font:600 15px Outfit,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.add:active{transform:translateY(1px)}
+.add.in{background:#25d366;color:#05301a}
+.add[disabled]{background:var(--bg2);color:var(--soft);cursor:default}
 .add svg{width:16px;height:16px}
 .grid.rv .card{opacity:0;transform:translateY(18px)}
 .grid.rv .card.in{opacity:1;transform:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),translate .25s,box-shadow .25s}
-.cart .tot{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:4px 4px 0;font:600 18px Fredoka,sans-serif}
+.cart .tot{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:4px 4px 0;font:600 18px Outfit,sans-serif}
 .cart .tot b{font-size:26px}
 .flash{animation:flash 1.2s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 0 var(--acc)}30%{box-shadow:0 0 0 6px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
@@ -250,10 +255,11 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 footer p{margin:0;color:var(--soft)}
 
-#glass{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.lead2{padding-bottom:0}.lead2 h2{font-size:clamp(32px,4vw,48px)}.lead2 p{margin:8px 0 0;color:var(--soft)}
+footer .btn{text-decoration:none}
 .wipe{position:fixed;inset:0;z-index:50;pointer-events:none;clip-path:circle(0 at 50% 0);transition:clip-path .75s cubic-bezier(.7,0,.3,1)}
 
-@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes shadow{50%{transform:scale(.86);opacity:.75}}
 @keyframes idle{25%{transform:translateY(-2px) rotate(-.4deg)}75%{transform:translateY(1px) rotate(.3deg)}}
 @keyframes blink{50%{opacity:.2}}
@@ -272,7 +278,8 @@ footer p{margin:0;color:var(--soft)}
 @media(max-width:600px){
   .top{gap:10px}.logo img{height:32px}
   .switch{margin-left:0;order:3;width:100%}.switch button{flex:1;justify-content:center}
-  .snd{margin-left:auto}
+  .wa-top{margin-left:auto;padding:0 14px 0 11px}.snd{font-size:0;gap:0;width:44px;padding:0;justify-content:center}
+  .tools select{flex:1 1 100%}
   .lead{font-size:17px}
   .fab{min-height:50px;font-size:15px;padding:0 14px 0 12px}
   footer{padding-bottom:96px}
@@ -298,6 +305,7 @@ footer p{margin:0;color:var(--soft)}
     <button data-w="blue" aria-pressed="true"><i></i>Blue</button>
     <button data-w="pink" aria-pressed="false"><i></i>Pink</button>
   </nav>
+  <a class="wa-top" href="https://wa.me/51961065539?text=Hola%20Burgos%20Toys%2C%20quiero%20informaci%C3%B3n%20de%20su%20cat%C3%A1logo%20de%20juguetes." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 961 065 539"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.3-1.6-2.9-2.9l1-1-1-2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a>
   <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Sonido</button>
 </header>
 
@@ -306,15 +314,15 @@ footer p{margin:0;color:var(--soft)}
   <canvas class="fx"></canvas>
   <div class="wrap">
     <div>
-      <h1><span>Burgos Toys presenta</span>Mundo Blue</h1>
-      <p class="lead">Pistola X-30 3 en 1: dispara hidrogel, agua y burbujas. Elige qué sale del cañón y mira cómo moja tu pantalla.</p>
+      <h1><span>Catálogo Burgos Toys</span>Mundo Blue</h1>
+      <p class="lead">Pistola X-30 3 en 1: un solo juguete que lanza hidrogel, agua o burbujas. Elige el modo y pruébala aquí.</p>
       <div class="ctrl">
         <div class="seg" role="group" aria-label="Qué dispara la pistola X-30">
           <button data-mode="gel" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#3aa0ff"/><circle cx="7.5" cy="7.5" r="2.2" fill="#fff" opacity=".8"/></svg>Hidrogel</button>
           <button data-mode="agua" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 2c3 4.5 6 7.6 6 10.6A6 6 0 0 1 4 12.6C4 9.6 7 6.5 10 2z" fill="#6fd3ff"/></svg>Agua</button>
           <button data-mode="burbujas" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="#e6a8ff" stroke-width="1.8"><circle cx="8" cy="11" r="5.5"/><circle cx="15" cy="5.5" r="3"/></svg>Burbujas</button>
         </div>
-        <button class="btn" data-burst="blaster"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 1 3 12h6l-1 7 8-11h-6z"/></svg>Ráfaga</button>
+        <button class="btn" data-burst="blaster"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 1 3 12h6l-1 7 8-11h-6z"/></svg>Disparar</button>
       </div>
       <ul class="feat" style="margin-top:22px"><li>Hidrogel, agua y burbujas</li><li>Tambor de gran capacidad</li><li>Batería recargable y cable USB</li><li>Bolsa de hidrogel</li></ul>
       <div class="chips" aria-label="Juguetes del Mundo Blue">
@@ -334,14 +342,14 @@ footer p{margin:0;color:var(--soft)}
   <canvas class="fx"></canvas>
   <div class="wrap">
     <div>
-      <h1><span>Burgos Toys presenta</span>Mundo Pink</h1>
+      <h1><span>Catálogo Burgos Toys</span>Mundo Pink</h1>
       <div class="pinfo">
         <p class="name">Muñeca bebé Maymay Baby</p>
         <p class="lead" style="margin-top:6px">Bebé de rostro dulce con vestido rosado de encaje, gorrito con vuelos, chupón y biberón. Viene en su cuna de exhibición. Para mayores de 3 años.</p>
       </div>
       <div class="ctrl">
-        <button class="btn" data-burst="pinkhero"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.2 6.3L19 10l-6.8 2.7L10 19l-2.2-6.3L1 10l6.8-2.7z"/></svg>Llenar de brillos</button>
-        <button class="btn ghost" data-go="lista">Ver todas con precio</button>
+        <button class="btn" data-go="lista">Ver precios</button>
+        <button class="btn ghost" data-burst="pinkhero"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.2 6.3L19 10l-6.8 2.7L10 19l-2.2-6.3L1 10l6.8-2.7z"/></svg>Hacerla brillar</button>
       </div>
       <div class="chips"><button data-go="lista"><b>Lista de precios</b></button><button data-go="p-stroller">Muñeca con coche</button><button data-go="p-squish">Squishy sorpresa</button><button data-go="p-ball">Pelota giratoria</button></div>
     </div>
@@ -352,15 +360,33 @@ footer p{margin:0;color:var(--soft)}
   </div>
 </section>
 
+<!-- price list: every toy of the world shown, with or without photo -->
+<section class="band shop" id="lista">
+  <div class="wrap">
+    <div class="shop-head">
+      <h2>Juguetes y precios</h2>
+      <p><b id="gridN">0</b> juguetes en <span class="only-blue">Mundo Blue</span><span class="only-pink">Mundo Pink</span>. Precio por unidad, en soles.</p>
+    </div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar por nombre o código" aria-label="Buscar juguete">
+      <select id="sort" aria-label="Ordenar"><option value="foto">Con foto primero</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select>
+    </div>
+    <div class="filters" id="cats" role="group" aria-label="Categorías"></div>
+    <ul class="grid" id="grid"></ul>
+    <p class="none" id="none" hidden>No encontramos ese juguete. Escríbenos por WhatsApp y lo buscamos.</p>
+  </div>
+</section>
+
 <main>
+<section class="band lead2 only-blue"><div class="wrap"><h2>Destacados en acción</h2><p>Pruébalos en pantalla y mira los videos reales.</p></div></section>
 <!-- gatling -->
 <article class="band prod only-blue" id="p-gatling">
   <div class="wrap">
     <div class="info">
       <h2>Gatling de agua RGB</h2>
-      <p>Cañón rotativo transparente con asa superior y empuñadura curva. Llénalo y lanza chorros de agua en el patio, la piscina o la playa.</p>
+      <p>Cañón rotativo transparente con asa superior y empuñadura curva. Para jugar en el patio, la piscina o la playa.</p>
       <ul class="feat"><li>Cañón múltiple giratorio</li><li>Cuerpo transparente</li><li>Asa de transporte</li></ul>
-      <div class="ctrl"><button class="btn" data-hold="gatling"><svg viewBox="0 0 20 20"><path d="M10 2c3 4.5 6 7.6 6 10.6A6 6 0 0 1 4 12.6C4 9.6 7 6.5 10 2z" fill="currentColor"/></svg>Mantén para mojar</button></div>
+      <div class="ctrl"><button class="btn" data-hold="gatling"><svg viewBox="0 0 20 20"><path d="M10 2c3 4.5 6 7.6 6 10.6A6 6 0 0 1 4 12.6C4 9.6 7 6.5 10 2z" fill="currentColor"/></svg>Mantén para disparar</button></div>
     </div>
     <div class="stage" data-fx="gatling"><canvas class="fx"></canvas><figure class="frame tilt"><img id="im-gatling" src="img/water-gatling.jpg" alt="Pistola gatling de agua azul transparente lanzando un chorro de agua" width="1779" height="1800" loading="lazy"></figure></div>
   </div>
@@ -434,7 +460,7 @@ footer p{margin:0;color:var(--soft)}
 
 <!-- dolls (pink) -->
 <section class="band only-pink" id="p-dolls" style="padding-bottom:0">
-  <div class="wrap dolls-head"><h2>Colección de muñecas</h2><p>Bebés para cuidar, vestir y pasear. Toca cada foto para llenarla de brillos.</p></div>
+  <div class="wrap dolls-head"><h2>Colección de muñecas</h2><p>Bebés para cuidar, vestir y pasear.</p></div>
 </section>
 <article class="band prod only-pink" id="p-outfit" style="background:transparent">
   <div class="wrap">
@@ -479,7 +505,7 @@ footer p{margin:0;color:var(--soft)}
   <div class="wrap">
     <div class="info">
       <h2>Squishy sorpresa</h2>
-      <p>Cada uno es una sorpresa: fresa, mochi, ajolote, unicornio, cubo o esfera con brillos. Suaves, relajantes y antiestrés. Aprieta la foto y suelta burbujas por toda la pantalla.</p>
+      <p>Cada uno es una sorpresa: fresa, mochi, ajolote, unicornio, cubo o esfera con brillos. Suaves, relajantes y antiestrés. Toca la foto para apretarlo.</p>
       <ul class="feat"><li>Modelo sorpresa</li><li>Suave y blandito</li><li>Antiestrés</li><li>3+</li></ul>
       <p class="note">Contiene piezas pequeñas: no apto para menores de 3 años.</p>
     </div>
@@ -487,24 +513,11 @@ footer p{margin:0;color:var(--soft)}
   </div>
 </article>
 
-<!-- price list: every toy of the world shown, with or without photo -->
-<section class="band shop" id="lista">
-  <div class="wrap">
-    <div class="shop-head">
-      <div><p class="kick">Lista de precios</p><h2>Todos los juguetes <span class="only-blue">Blue</span><span class="only-pink">Pink</span></h2></div>
-      <p><b id="gridN">0</b> juguetes. Precios en soles, por unidad. Toca <b>Agregar</b> y envía tu pedido por WhatsApp.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filtrar por precio">
-      <button data-f="all" aria-pressed="true">Todos</button><button data-f="0-30" aria-pressed="false">Hasta S/ 30</button><button data-f="31-60" aria-pressed="false">S/ 31 a 60</button><button data-f="61-999" aria-pressed="false">Más de S/ 60</button>
-    </div>
-    <ul class="grid" id="grid"></ul>
-  </div>
-</section>
-
 <footer class="band">
   <div class="wrap">
     <img src="img/logo.png" alt="Burgos Toys" width="1070" height="473" style="height:56px;width:auto;background:#fff;border-radius:16px;padding:6px 14px">
-    <p>Catálogo 2026. Precios en soles. Pide por WhatsApp al <a class="wa-foot" href="https://wa.me/51961065539" target="_blank" rel="noopener">961 065 539</a> y te confirmamos stock y entrega.</p>
+    <p>Catálogo 2026. Precios en soles. Te confirmamos stock y entrega.</p>
+    <a class="btn wa" href="https://wa.me/51961065539?text=Hola%20Burgos%20Toys%2C%20quiero%20informaci%C3%B3n%20de%20su%20cat%C3%A1logo%20de%20juguetes." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.3-1.6-2.9-2.9l1-1-1-2z" fill="currentColor" stroke="none"/></svg>WhatsApp 961 065 539</a>
   </div>
 </footer>
 
@@ -523,7 +536,6 @@ footer p{margin:0;color:var(--soft)}
   </form>
 </dialog>
 <dialog class="vbox" id="vbox" aria-label="Video del juguete"><button class="x" id="vboxX" aria-label="Cerrar video">×</button><video id="vboxV" controls playsinline></video><img id="vboxI" alt="" hidden><p id="vboxT"></p></dialog>
-<canvas id="glass" aria-hidden="true"></canvas>
 <div class="wipe" id="wipe"></div>
 
 <script>
@@ -584,16 +596,6 @@ const SP = {
     x.globalAlpha = .85; x.strokeStyle = '#fff'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.arc(s / 2, s / 2, r * .7, 3.6, 4.3); x.stroke();
   }),
   mist: sprite(64, (x, s) => { const g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(240,250,255,.6)'); g.addColorStop(1, 'rgba(240,250,255,0)'); x.fillStyle = g; x.fillRect(0, 0, s, s); }),
-  // a drop of water stuck to glass: clear body, dark lower rim, bright highlight
-  bead: sprite(96, (x, s) => {
-    const c = s / 2, r = s / 2 - 2;
-    const body = x.createRadialGradient(c, c - r * .25, r * .1, c, c, r);
-    body.addColorStop(0, 'rgba(255,255,255,.05)'); body.addColorStop(.75, 'rgba(190,225,255,.16)'); body.addColorStop(1, 'rgba(120,170,230,.42)');
-    x.fillStyle = body; x.beginPath(); x.arc(c, c, r, 0, 7); x.fill();
-    x.strokeStyle = 'rgba(10,40,90,.45)'; x.lineWidth = s * .05; x.beginPath(); x.arc(c, c, r - s * .03, .25, Math.PI - .25); x.stroke();
-    x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = s * .035; x.beginPath(); x.arc(c, c, r * .72, .5, Math.PI - .5); x.stroke();
-    x.fillStyle = 'rgba(255,255,255,.95)'; x.beginPath(); x.ellipse(c - r * .35, c - r * .4, r * .2, r * .12, -.6, 0, 7); x.fill();
-  }),
   star: sprite(64, (x, s) => {
     const c = s / 2; const g = x.createRadialGradient(c, c, 0, c, c, c); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,220,240,.8)'); g.addColorStop(1, 'rgba(255,150,200,0)');
     x.fillStyle = g; x.beginPath();
@@ -601,88 +603,6 @@ const SP = {
     x.closePath(); x.fill();
   }),
 };
-
-/* ---------- the glass: a full-screen layer that gets wet ---------- */
-const glass = (() => {
-  const cv = $('#glass'), ctx = cv.getContext('2d');
-  let W = 0, H = 0; const beads = [], fly = [];
-  const size = () => { W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); };
-  addEventListener('resize', size); size();
-  const bead = (x, y, r) => { if (beads.length > 260) beads.shift(); beads.push({ x, y, r, age: 0, stick: rnd(.3, 1.6), life: rnd(5, 9), vy: 0 }); };
-  let dirty = false;
-  return {
-    // water fired at the screen: fast streaks that turn into drops where they land
-    jet(x, y, a, n, spread = .9, power = 1) {
-      if (reduce) n = Math.min(n, 25);
-      // every streak lands somewhere on the screen: the whole glass gets wet, nearest the muzzle first
-      for (let i = 0; i < n; i++) {
-        const near = Math.random() < .3, tx = near ? x + gauss() * W * .3 : rnd(-.02, 1.02) * W, ty = near ? y + gauss() * H * .3 : rnd(-.02, 1.02) * H;
-        const t = rnd(.1, .22) + Math.hypot(tx - x, ty - y) / Math.hypot(W, H) * rnd(.15, .35) * (2 - power);
-        fly.push({ k: 'jet', x, y, vx: (tx - x) / t, vy: (ty - y) / t, age: 0, hit: t, r: rnd(2.5, 6) });
-      }
-      fly.push({ k: 'flash', x, y, age: 0, life: .45, r: 60 });
-    },
-    bead,
-    splat(x, y, R, spr) {
-      fly.push({ k: 'splat', x, y, r: R, age: 0, life: 2.6, spr, vy: 0 });
-      for (let j = 0; j < 8; j++) { const a = Math.random() * 6.28, d = R * rnd(1, 2.2); fly.push({ k: 'drip', x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * .8, r: R * rnd(.1, .22), age: 0, life: rnd(1.6, 2.6), spr, vy: rnd(5, 30) }); }
-      sfx.pop();
-    },
-    gel(x, y, spr, s = 1) { fly.push({ k: 'gfly', x0: x, y0: y, x, y, tx: rnd(.04, .96) * W, ty: rnd(.08, .92) * H, age: 0, hit: rnd(.32, .6), r: rnd(16, 32) * s * Math.max(.5, Math.min(1, W / 1000)), spr }); },
-    bubble(x, y, s = 1) { s *= Math.max(.55, Math.min(1, W / 1000)); fly.push({ k: 'bub', x, y, vx: rnd(-160, 260) * s, vy: rnd(-260, -60) * s, r: rnd(16, 56) * s, age: 0, life: rnd(2.5, 6), ph: Math.random() * 6 }); },
-    mist(x, y) {
-      for (let i = 0; i < 14; i++) fly.push({ k: 'fog', x: x + rnd(-60, 60), y: y + rnd(-40, 40), vx: rnd(-120, 220), vy: rnd(-160, 60), r: rnd(40, 90), age: 0, life: rnd(1.8, 3) });
-      for (let i = 0; i < 70; i++) { const a = rnd(0, 6.28), d = Math.pow(Math.random(), .6) * Math.min(W, H) * .6; bead(x + Math.cos(a) * d, y + Math.sin(a) * d, rnd(1.2, 4.5)); }
-    },
-    clear() { beads.length = 0; fly.length = 0; },
-    twinkleAt(x, y) { fly.push({ k: 'tw', x, y, r: rnd(10, 26), age: 0, life: rnd(.6, 1.2), rot: Math.random() }); },
-    step(dt) {
-      if (!beads.length && !fly.length) { if (dirty) { ctx.clearRect(0, 0, cv.width, cv.height); dirty = false; } return; }
-      dirty = true;
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-      for (let i = beads.length - 1; i >= 0; i--) {
-        const b = beads[i]; b.age += dt;
-        if (b.age > b.life || b.y > H + 40) { beads.splice(i, 1); continue; }
-        if (b.age > b.stick && b.r > 5) { b.vy = Math.min(b.vy + dt * b.r * 6, b.r * 9); b.y += b.vy * dt; b.x += Math.sin(b.age * 3 + b.r) * .15; }
-        const t = b.age / b.life; ctx.globalAlpha = t > .8 ? (1 - t) / .2 : 1;
-        const st = b.vy > 4 ? 1 + Math.min(.35, b.vy / 200) : 1;
-        if (b.vy > 4) { ctx.strokeStyle = 'rgba(200,230,255,.18)'; ctx.lineWidth = b.r * .5; ctx.beginPath(); ctx.moveTo(b.x, b.y - b.r * 3); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-        ctx.drawImage(SP.bead, b.x - b.r, b.y - b.r * st, b.r * 2, b.r * 2 * st);
-      }
-      for (let i = fly.length - 1; i >= 0; i--) {
-        const q = fly[i]; q.age += dt;
-        if (q.k === 'gfly') {
-          const z = Math.min(1, q.age / q.hit);
-          if (q.age >= q.hit) { this.splat(q.tx, q.ty, q.r, q.spr); fly.splice(i, 1); continue; }
-          const e = 1 - (1 - z) * (1 - z); q.x = q.x0 + (q.tx - q.x0) * e; q.y = q.y0 + (q.ty - q.y0) * e - Math.sin(z * Math.PI) * 80;
-          const R = q.r * (.12 + .88 * z * z); ctx.globalAlpha = 1; ctx.drawImage(q.spr, q.x - R, q.y - R, R * 2, R * 2);
-          continue;
-        }
-        if (q.k === 'jet') {
-          if (q.age >= q.hit) { const big = Math.random(); bead(q.x, q.y, big > .9 ? rnd(10, 20) : big > .55 ? rnd(5, 10) : rnd(1.5, 5)); fly.splice(i, 1); continue; }
-          q.x += q.vx * dt; q.y += q.vy * dt; const z = q.age / q.hit, w = q.r * (1 + z * 3);
-          ctx.globalAlpha = .85; ctx.lineCap = 'round';
-          ctx.strokeStyle = 'rgba(60,150,255,.55)'; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx * .018, q.y - q.vy * .018); ctx.stroke();
-          ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = w * .35; ctx.stroke();
-          continue;
-        }
-        if (q.age > q.life) {
-          if (q.k === 'bub') { fly.push({ k: 'pop', x: q.x, y: q.y, r: q.r, age: 0, life: .25 }); for (let j = 0; j < 5; j++) bead(q.x + rnd(-q.r, q.r), q.y + rnd(-q.r, q.r), rnd(1.5, 4)); if (Math.random() < .4) sfx.pop(); }
-          fly.splice(i, 1); continue;
-        }
-        const t = q.age / q.life;
-        if (q.k === 'flash') { const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r + t * 900); g.addColorStop(0, `rgba(210,240,255,${.45 * (1 - t)})`); g.addColorStop(1, 'rgba(210,240,255,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-        else if (q.k === 'splat') { if (q.age > .6) { q.vy = Math.min(q.vy + dt * 30, 40); q.y += q.vy * dt; } const R = q.r * (1 + Math.min(.3, q.age)); ctx.save(); ctx.translate(q.x, q.y); ctx.scale(1.4, .78 + Math.min(.25, q.age * .1)); ctx.globalAlpha = .92 * (t > .6 ? (1 - t) / .4 : 1); ctx.drawImage(q.spr, -R, -R, R * 2, R * 2); ctx.restore(); }
-        else if (q.k === 'drip') { q.y += q.vy * dt; q.vy += dt * 20; ctx.globalAlpha = t > .6 ? (1 - t) / .4 : 1; ctx.drawImage(q.spr, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2.3); }
-        else if (q.k === 'bub') { q.vx *= .99; q.vy *= .995; q.x += (q.vx + Math.sin(q.age * 2 + q.ph) * 30) * dt; q.y += q.vy * dt; ctx.globalAlpha = t < .1 ? t / .1 : 1; const d = q.r * 2; ctx.drawImage(SP.bubble, q.x - q.r, q.y - q.r, d, d); }
-        else if (q.k === 'pop') { q.r += 160 * dt; ctx.globalAlpha = 1 - t; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7); ctx.stroke(); }
-        else if (q.k === 'fog') { q.vx *= .97; q.vy *= .97; q.x += q.vx * dt; q.y += q.vy * dt; q.r += 70 * dt; ctx.globalAlpha = .55 * (1 - t); const d = q.r * 2; ctx.drawImage(SP.mist, q.x - q.r, q.y - q.r, d, d); }
-        else if (q.k === 'tw') { const s = Math.sin(t * Math.PI), R = q.r * s; ctx.globalAlpha = s; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot + t); ctx.drawImage(SP.star, -R, -R, R * 2, R * 2); ctx.restore(); }
-      }
-      ctx.globalAlpha = 1;
-    },
-  };
-})();
 
 /* ---------- per-section particle stage ---------- */
 const stages = [];
@@ -696,7 +616,6 @@ class FX {
   }
   size() { const r = this.cv.getBoundingClientRect(); this.W = r.width; this.H = r.height; this.cv.width = Math.round(r.width * DPR); this.cv.height = Math.round(r.height * DPR); }
   pt(img, fx, fy) { const a = img.getBoundingClientRect(), c = this.cv.getBoundingClientRect(); return { x: a.left - c.left + fx * a.width, y: a.top - c.top + fy * a.height, s: a.width / 900 }; }
-  vp(img, fx, fy) { const a = img.getBoundingClientRect(); return { x: a.left + fx * a.width, y: a.top + fy * a.height, s: a.width / 900 }; }
   add(kind, o) {
     if (this.p.length > 420) return;
     const sp = o.spread ?? .1, a = o.a + (Math.random() - .5) * sp * 2, v = o.v * (.8 + Math.random() * .4);
@@ -706,9 +625,7 @@ class FX {
     const s = src.s || 1;
     for (let i = 0; i < n; i++) {
       if (kind === 'gel') this.add('gel', { x: src.x, y: src.y, a: src.a - .28, v: 640 * s, r: 8 * s, life: 2.2, g: 760 * s, spread: .1, spr: src.spr || SP.gelBlue });
-      else if (kind === 'zgel') this.add('zgel', { x: src.x, y: src.y, a: src.a - .4, v: 220 * s, r: 6 * s, life: .7, spread: 1.1, spr: src.spr || SP.gelBlue });
       else if (kind === 'drop') this.add('drop', { x: src.x, y: src.y, a: src.a - .3, v: 600 * s, r: 3.4 * s, life: 1.4, g: 1000 * s, spread: .1 });
-      else if (kind === 'bead') this.add('gel', { x: src.x, y: src.y, a: src.a, v: 560 * s, r: 4.5 * s, life: 1.3, g: 900 * s, spread: .3, spr: SP.mist });
       else if (kind === 'bubble') this.add('bubble', { x: src.x, y: src.y, a: src.a, v: 150 * s, r: (14 + Math.random() * 22) * s, life: 4.5, g: -30 * s, spread: .6 });
       else if (kind === 'mist') this.add('mist', { x: src.x, y: src.y, a: src.a, v: 260 * s, r: 16 * s, life: 1.4, g: -40 * s, spread: .35 });
       else if (kind === 'spark') this.add('spark', { x: src.x, y: src.y, a: src.a, v: 420 * s, r: 2, life: .45, g: 300, spread: .8 });
@@ -722,19 +639,16 @@ class FX {
     for (let i = p.length - 1; i >= 0; i--) {
       const q = p[i]; q.age += dt;
       if (q.age > q.life || q.x < -80 || q.x > W + 80 || q.y > H + 80 || q.y < -120) {
-        if (q.k === 'zgel' && q.age > q.life) { const c = this.cv.getBoundingClientRect(); glass.splat(c.left + q.x, c.top + q.y, q.rEnd || q.r * 8, q.spr); }
         p.splice(i, 1); continue;
       }
       q.vy += q.g * dt;
       if (q.k === 'bubble') { q.vx *= .985; q.x += Math.sin(q.age * 2.4 + q.ph) * .5; }
       if (q.k === 'mist') { q.vx *= .96; q.vy *= .96; q.r += 40 * dt; }
-      if (q.k === 'zgel') { q.vx *= .97; q.vy *= .97; }
       q.x += q.vx * dt; q.y += q.vy * dt;
       if (q.k === 'gel' && q.y > H - 10 && q.vy > 0 && q.b < 2) { q.vy *= -.42; q.vx *= .7; q.b++; }
       const t = q.age / q.life, fade = t > .75 ? 1 - (t - .75) / .25 : 1;
       ctx.globalAlpha = Math.max(0, fade);
       if (q.k === 'gel') { const d = q.r * 2; ctx.drawImage(q.spr, q.x - q.r, q.y - q.r, d, d); }
-      else if (q.k === 'zgel') { const RR = q.r * (1 + 10 * t * t), d = RR * 2; ctx.globalAlpha = 1; ctx.drawImage(q.spr, q.x - RR, q.y - RR, d, d); q.rEnd = RR; }
       else if (q.k === 'drop') {
         ctx.strokeStyle = 'rgba(40,150,255,.75)'; ctx.lineWidth = q.r * 1.3; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx * .025, q.y - q.vy * .025); ctx.stroke();
@@ -757,59 +671,36 @@ let mode = 'gel';
 const kick = () => { const k = img('gunKick'); k.classList.remove('kick'); void k.offsetWidth; k.classList.add('kick'); };
 const M = { gun: [.985, .275, -.06], gat: [.796, .411, -.5], axe: [.2, .04, -1.75], car: [.11, .12, Math.PI + .4] };
 const at = (fx, id, m, extra) => Object.assign(fx.pt(img(id), m[0], m[1]), { a: m[2] }, extra);
-const atV = (fx, id, m) => Object.assign(fx.vp(img(id), m[0], m[1]), { a: m[2] });
 const sparkle = (fx, id, n) => { for (let i = 0; i < n; i++) fx.emit('tw', fx.pt(img(id), rnd(.05, .95), rnd(.05, .9)), 1); };
+const volley = (fx, n, gap, fn) => { for (let i = 0; i < n; i++) setTimeout(() => fn(i), i * gap); };
 const recipes = {
   blaster: {
     tick(dt) {
-      const m = at(this, 'im-gun', M.gun);
-      if (mode === 'gel') { this.rate('g', 1.4, dt, () => { const v = atV(this, 'im-gun', M.gun); glass.gel(v.x, v.y, SP.gelBlue); }); this.rate('g1', 4, dt, () => this.emit('gel', m, 1)); }
-      if (mode === 'agua') { this.rate('w', 50, dt, () => this.emit('drop', m, 1)); this.every('jet', 2.6, dt, () => { const v = atV(this, 'im-gun', M.gun); glass.jet(v.x, v.y, -.15, 110, 1.1, .9); kick(); }); }
-      if (mode === 'burbujas') { this.rate('b', 3.2, dt, () => { const v = atV(this, 'im-gun', M.gun); glass.bubble(v.x, v.y, v.s * 1.2); }); this.rate('b2', 3, dt, () => this.emit('bubble', m, 1)); }
+      const [kind, per] = { gel: ['gel', 3], agua: ['drop', 10], burbujas: ['bubble', 1.6] }[mode];
+      this.rate(mode, per, dt, () => this.emit(kind, at(this, 'im-gun', M.gun), 1));
     },
-    enter() { recipes.blaster.burst.call(this); },
     burst() {
-      const m = at(this, 'im-gun', M.gun), v = atV(this, 'im-gun', M.gun);
-      kick();
-      if (mode === 'gel') { for (let i = 0; i < 16; i++) setTimeout(() => { const p = atV(this, 'im-gun', M.gun); glass.gel(p.x, p.y, SP.gelBlue); this.emit('gel', m, 1); sfx.pew(); if (i % 4 === 0) kick(); }, i * 85); }
-      if (mode === 'agua') { glass.jet(v.x, v.y, -.15, 300, 1.4, 1.1); sfx.splash(); }
-      if (mode === 'burbujas') { for (let i = 0; i < 30; i++) setTimeout(() => { glass.bubble(v.x, v.y, v.s * 1.3); if (i % 6 === 0) sfx.pop(); }, i * 45); }
+      const shot = { gel: ['gel', 14, 80, sfx.pew], agua: ['drop', 34, 22, null], burbujas: ['bubble', 12, 70, sfx.pop] }[mode];
+      if (mode === 'agua') sfx.splash();
+      volley(this, shot[1], shot[2], i => { this.emit(shot[0], at(this, 'im-gun', M.gun), 1); if (i % 4 === 0) { kick(); shot[3]?.(); } });
     },
   },
-  gatling: {
-    tick(dt) {
-      const m = at(this, 'im-gatling', M.gat);
-      this.rate('w', 45, dt, () => this.emit('drop', m, 1)); this.rate('d', 6, dt, () => this.emit('bead', m, 1));
-      if (this.hold) { const v = atV(this, 'im-gatling', M.gat); glass.jet(v.x, v.y, -.5, Math.round(320 * dt), 1.5, 1.2); }
-      else this.every('jet', 6, dt, () => { const v = atV(this, 'im-gatling', M.gat); glass.jet(v.x, v.y, -.5, 140, 1.3, 1.1); });
-    },
-    enter() { const v = atV(this, 'im-gatling', M.gat); glass.jet(v.x, v.y, -.5, 380, 1.6, 1.25); sfx.splash(); },
-  },
+  gatling: { tick(dt) { this.rate('w', 9, dt, () => this.emit('drop', at(this, 'im-gatling', M.gat), 1)); } },
   axe: {
-    tick(dt) { this.rate('m', 4, dt, () => this.emit('mist', at(this, 'im-axe', M.axe), 1)); },
-    burst() { const m = at(this, 'im-axe', M.axe), v = atV(this, 'im-axe', M.axe); for (let i = 0; i < 30; i++) setTimeout(() => this.emit('mist', m, 1), i * 15); glass.mist(v.x, v.y); sfx.whoosh(); },
-    enter() { recipes.axe.burst.call(this); },
+    tick(dt) { this.rate('m', 1.5, dt, () => this.emit('mist', at(this, 'im-axe', M.axe), 1)); },
+    burst() { volley(this, 16, 25, () => this.emit('mist', at(this, 'im-axe', M.axe), 1)); sfx.whoosh(); },
   },
   tank: {
-    tick(dt) {
-      const m = at(this, 'im-car', M.car, { spr: SP.gelCyan });
-      this.rate('a', 2.4, dt, () => this.emit('gel', m, 1));
-      this.rate('z', .35, dt, () => { const v = atV(this, 'im-car', M.car); glass.gel(v.x, v.y, SP.gelCyan, .85); });
-    },
+    tick(dt) { this.rate('a', 2, dt, () => this.emit('gel', at(this, 'im-car', M.car, { spr: SP.gelCyan }), 1)); },
     burst() {
       const box = img('im-car');
-      for (let i = 0; i < 12; i++) setTimeout(() => {
-        const m = at(this, 'im-car', M.car, { spr: SP.gelCyan }), v = atV(this, 'im-car', M.car);
-        this.emit('gel', m, 2); glass.gel(v.x, v.y, SP.gelCyan, .9); sfx.pew();
-        box.classList.remove('kick'); void box.offsetWidth; box.classList.add('kick');
-      }, i * 110);
+      volley(this, 12, 110, () => { this.emit('gel', at(this, 'im-car', M.car, { spr: SP.gelCyan }), 2); sfx.pew(); box.classList.remove('kick'); void box.offsetWidth; box.classList.add('kick'); });
     },
   },
-  pinkhero: { tick(dt) { this.rate('s', 7, dt, () => sparkle(this, 'im-maymay', 1)); }, burst() { const r = img('im-maymay').getBoundingClientRect(); for (let i = 0; i < 60; i++) setTimeout(() => glass.twinkleAt(rnd(0, innerWidth), rnd(0, innerHeight)), i * 18); sparkle(this, 'im-maymay', 30); sfx.chime(); } },
-  outfit: { tick(dt) { this.rate('s', 4, dt, () => sparkle(this, 'im-outfit', 1)); } },
-  stroller: { tick(dt) { this.rate('s', 4, dt, () => sparkle(this, 'im-stroller', 1)); } },
-  ball: {}, spin: {},
-  squish: { tick(dt) { this.rate('b', 1.2, dt, () => this.emit('bubble', Object.assign(this.pt(img('im-squish'), Math.random(), .9), { a: -1.57 }), 1)); } },
+  pinkhero: { tick(dt) { this.rate('s', 2, dt, () => sparkle(this, 'im-maymay', 1)); }, burst() { sparkle(this, 'im-maymay', 26); sfx.chime(); } },
+  outfit: { tick(dt) { this.rate('s', 1.5, dt, () => sparkle(this, 'im-outfit', 1)); } },
+  stroller: { tick(dt) { this.rate('s', 1.5, dt, () => sparkle(this, 'im-stroller', 1)); } },
+  ball: {}, spin: {}, squish: {},
 };
 const fxBy = {};
 $$('[data-fx]').forEach(h => { fxBy[h.dataset.fx] = new FX(h, recipes[h.dataset.fx]); });
@@ -830,11 +721,10 @@ $$('[data-hold]').forEach(b => {
 $$('[data-go]').forEach(b => b.addEventListener('click', () => { const t = document.getElementById(b.dataset.go); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
 img('im-squish').addEventListener('pointerdown', e => {
   const im = e.currentTarget; im.classList.remove('squish'); void im.offsetWidth; im.classList.add('squish');
-  const r = im.getBoundingClientRect(); for (let i = 0; i < 14; i++) setTimeout(() => glass.bubble(r.left + r.width * rnd(.3, .7), r.top + r.height * .5, 1.2), i * 40);
   sfx.pop();
 });
 [['pinkTap', 'pinkhero', 'im-maymay'], [null, 'outfit', 'im-outfit'], [null, 'stroller', 'im-stroller']].forEach(([, fx, id]) => {
-  img(id).closest('.pwrap').addEventListener('click', () => { sparkle(fxBy[fx], id, 26); const r = img(id).getBoundingClientRect(); for (let i = 0; i < 24; i++) glass.twinkleAt(r.left + rnd(-.1, 1.1) * r.width, r.top + rnd(-.1, 1.1) * r.height); sfx.chime(); });
+  img(id).closest('.pwrap').addEventListener('click', () => { sparkle(fxBy[fx], id, 26); sfx.chime(); });
 });
 
 /* ---------- order: pick, add, send the detailed list by WhatsApp ---------- */
@@ -842,40 +732,41 @@ const WA = '51961065539';
 const SW = { Azul: '#2f7bff', Rojo: '#e8213a', Naranja: '#ff7a1a', Verde: '#9be22a', Amarillo: '#ffd21a', Morado: '#8a3fd6', 'Verde lima': '#6ccf2f' };
 const fmt = n => 'S/ ' + (Number.isInteger(n) ? n : n.toFixed(2));
 /* every toy for sale. w: which world lists it (all = both). img empty = no photo yet: the card keeps an empty slot for it.
-   sec: the studio section that shows it in action. vid: its real video. o: options, a price on an option overrides p */
+   sec: the studio section that shows it in action. vid: its real video. o: options, a price on an option overrides p.
+   k: category chip. out: 1 = sold out (the card stays, greyed, and cannot be added) */
 const PRODUCTS = [
-  { id: 'x30', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 105, w: 'blue', img: 'img/pistola-x30.jpg', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
-  { id: 'giratoria', n: 'Espada giratoria con luces', p: 73, w: 'blue', img: 'img/espada-giratoria.jpg', cover: 1, sec: 'p-spin', vid: 'vid/espada-giratoria.mp4' },
-  { id: 'tank', n: 'Carro lanza hidrogel a control remoto', p: 48, w: 'blue', img: 'img/car-blue.webp', sec: 'p-tank' },
-  { id: 'gatling', n: 'Gatling de agua RGB', p: 35, w: 'blue', img: 'img/water-gatling.jpg', cover: 1, sec: 'p-gatling' },
-  { id: 'hacha', n: 'Espada hacha con luz y humo', p: 35, w: 'blue', img: 'img/axe-cut.webp', sec: 'p-axe', vid: 'vid/espada-hacha.mp4', o: [{ l: 'Color', v: [{ v: 'Azul' }, { v: 'Rojo' }] }] },
-  { id: 'laser-g', n: 'Espada láser LED telescópica grande', p: 35, w: 'blue' },
-  { id: 'laser-c', n: 'Espada láser LED telescópica chica', p: 31, w: 'blue' },
-  { id: 'friccion', n: 'Carro a fricción todoterreno', c: '819-1 · verde o rojo', p: 12, w: 'blue', img: 'img/carro-friccion.webp' },
-  { id: 'dh2628b', n: 'Bebé con biberón y basin', c: 'DH2628B', p: 92, w: 'pink' },
-  { id: 'dh2628d', n: 'Bebé con accesorios', c: 'DH2628D', p: 92, w: 'pink' },
-  { id: 'dh2628c', n: 'Muñeca con basin', c: 'DH2628C', p: 92, w: 'pink' },
-  { id: 'dh2630a', n: 'Bebé Lovely', c: 'DH2630A', p: 92, w: 'pink' },
-  { id: 'dh2625', n: 'Muñeca sirena con basin', c: 'DH2625', p: 92, w: 'pink' },
-  { id: 'dh2610a', n: 'Muñeca con accesorios', c: 'DH2610A', p: 92, w: 'pink' },
-  { id: 'a908p', n: 'Muñeca con basin en caja', c: 'A908P', p: 88, w: 'pink' },
-  { id: 'maymay', n: 'Bebé May May', c: '203-63/5', p: 68, w: 'pink', img: 'img/doll-maymay.webp', sec: 'h-pink' },
-  { id: '88r1', n: 'Bebé Real Baby Lovely', c: '88R-1', p: 68, w: 'pink' },
-  { id: 'a666', n: 'Muñeca con basin y accesorios', c: 'A666-122', p: 63, w: 'pink' },
-  { id: 'coche', n: 'Muñeca con coche', c: '261-16', p: 51, w: 'pink', img: 'img/doll-stroller.webp', sec: 'p-stroller' },
-  { id: 'floral', n: 'Muñeca floral', c: 'SK173/D', p: 40, w: 'pink' },
-  { id: 'zr053a', n: 'Muñeca modelo ZR-053A', p: 38, w: 'pink' },
-  { id: 'pc2351', n: 'Familia Beauty con bebés', c: 'PC2351', p: 33, w: 'pink', img: 'img/muneca-pc2351.webp' },
-  { id: '5577', n: 'Muñeca modelo 5577', p: 32, w: 'pink' },
-  { id: 'hb001', n: 'Muñeca Belinda con set escolar', c: 'HB001', p: 31, w: 'pink', img: 'img/muneca-hb001.webp' },
-  { id: 's66661', n: 'Muñeca modelo S666-61', p: 30, w: 'pink' },
-  { id: 's66610', n: 'Muñeca Belinda Fashion con vestidos y corona', c: 'S666-10', p: 25, w: 'pink', img: 'img/muneca-s66610.webp' },
-  { id: 'kk999', n: 'Muñeca modelo KK999', p: 25, w: 'pink' },
-  { id: '2006c', n: 'Muñeca en caja', c: '2006C', p: 25, w: 'pink' },
-  { id: 'sonaja', n: 'Sonaja con mordedor de agua', c: '3699-38', p: 22, w: 'pink' },
-  { id: 'pelota', n: 'Pelota giratoria antiestrés', p: 11, w: 'all', img: 'img/spinning-ball.jpg', cover: 1, sec: 'p-ball', o: [{ l: 'Versión', v: [{ v: 'Con luz', p: 11 }, { v: 'Sin luz', p: 10 }] }, { l: 'Color', v: [{ v: 'Naranja' }, { v: 'Amarillo' }, { v: 'Morado' }, { v: 'Verde lima' }] }] },
-  { id: 'squishy', n: 'Squishy sorpresa', p: 10, w: 'all', img: 'img/squishy-kit.jpg', cover: 1, sec: 'p-squish' },
-  { id: 'outfit', n: 'Muñeca bebé con muda de ropa', p: 0, w: '', sec: 'p-outfit' },
+  { id: 'x30', k: 'Lanzadores', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 105, w: 'blue', img: 'img/pistola-x30.jpg', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
+  { id: 'giratoria', k: 'Espadas', n: 'Espada giratoria con luces', p: 73, w: 'blue', img: 'img/espada-giratoria.jpg', cover: 1, sec: 'p-spin', vid: 'vid/espada-giratoria.mp4' },
+  { id: 'tank', k: 'Carros', n: 'Carro lanza hidrogel a control remoto', p: 48, w: 'blue', img: 'img/car-blue.webp', sec: 'p-tank' },
+  { id: 'gatling', k: 'Lanzadores', n: 'Gatling de agua RGB', p: 35, w: 'blue', img: 'img/water-gatling.jpg', cover: 1, sec: 'p-gatling' },
+  { id: 'hacha', k: 'Espadas', n: 'Espada hacha con luz y humo', p: 35, w: 'blue', img: 'img/axe-cut.webp', sec: 'p-axe', vid: 'vid/espada-hacha.mp4', o: [{ l: 'Color', v: [{ v: 'Azul' }, { v: 'Rojo' }] }] },
+  { id: 'laser-g', k: 'Espadas', n: 'Espada láser LED telescópica grande', p: 35, w: 'blue' },
+  { id: 'laser-c', k: 'Espadas', n: 'Espada láser LED telescópica chica', p: 31, w: 'blue' },
+  { id: 'friccion', k: 'Carros', n: 'Carro a fricción todoterreno', c: '819-1 · verde o rojo', p: 12, w: 'blue', img: 'img/carro-friccion.webp' },
+  { id: 'dh2628b', k: 'Bebés', n: 'Bebé con biberón y basin', c: 'DH2628B', p: 92, w: 'pink' },
+  { id: 'dh2628d', k: 'Bebés', n: 'Bebé con accesorios', c: 'DH2628D', p: 92, w: 'pink' },
+  { id: 'dh2628c', k: 'Muñecas', n: 'Muñeca con basin', c: 'DH2628C', p: 92, w: 'pink' },
+  { id: 'dh2630a', k: 'Bebés', n: 'Bebé Lovely', c: 'DH2630A', p: 92, w: 'pink' },
+  { id: 'dh2625', k: 'Muñecas', n: 'Muñeca sirena con basin', c: 'DH2625', p: 92, w: 'pink' },
+  { id: 'dh2610a', k: 'Muñecas', n: 'Muñeca con accesorios', c: 'DH2610A', p: 92, w: 'pink' },
+  { id: 'a908p', k: 'Muñecas', n: 'Muñeca con basin en caja', c: 'A908P', p: 88, w: 'pink' },
+  { id: 'maymay', k: 'Bebés', n: 'Bebé May May', c: '203-63/5', p: 68, w: 'pink', img: 'img/doll-maymay.webp', sec: 'h-pink' },
+  { id: '88r1', k: 'Bebés', n: 'Bebé Real Baby Lovely', c: '88R-1', p: 68, w: 'pink' },
+  { id: 'a666', k: 'Muñecas', n: 'Muñeca con basin y accesorios', c: 'A666-122', p: 63, w: 'pink' },
+  { id: 'coche', k: 'Muñecas', n: 'Muñeca con coche', c: '261-16', p: 51, w: 'pink', img: 'img/doll-stroller.webp', sec: 'p-stroller' },
+  { id: 'floral', k: 'Muñecas', n: 'Muñeca floral', c: 'SK173/D', p: 40, w: 'pink' },
+  { id: 'zr053a', k: 'Muñecas', n: 'Muñeca modelo ZR-053A', p: 38, w: 'pink' },
+  { id: 'pc2351', k: 'Muñecas', n: 'Familia Beauty con bebés', c: 'PC2351', p: 33, w: 'pink', img: 'img/muneca-pc2351.webp' },
+  { id: '5577', k: 'Muñecas', n: 'Muñeca modelo 5577', p: 32, w: 'pink' },
+  { id: 'hb001', k: 'Muñecas', n: 'Muñeca Belinda con set escolar', c: 'HB001', p: 31, w: 'pink', img: 'img/muneca-hb001.webp' },
+  { id: 's66661', k: 'Muñecas', n: 'Muñeca modelo S666-61', p: 30, w: 'pink' },
+  { id: 's66610', k: 'Muñecas', n: 'Muñeca Belinda Fashion con vestidos y corona', c: 'S666-10', p: 25, w: 'pink', img: 'img/muneca-s66610.webp' },
+  { id: 'kk999', k: 'Muñecas', n: 'Muñeca modelo KK999', p: 25, w: 'pink' },
+  { id: '2006c', k: 'Muñecas', n: 'Muñeca en caja', c: '2006C', p: 25, w: 'pink' },
+  { id: 'sonaja', k: 'Bebés', n: 'Sonaja con mordedor de agua', c: '3699-38', p: 22, w: 'pink' },
+  { id: 'pelota', k: 'Antiestrés', n: 'Pelota giratoria antiestrés', p: 11, w: 'all', img: 'img/spinning-ball.jpg', cover: 1, sec: 'p-ball', o: [{ l: 'Versión', v: [{ v: 'Con luz', p: 11 }, { v: 'Sin luz', p: 10 }] }, { l: 'Color', v: [{ v: 'Naranja' }, { v: 'Amarillo' }, { v: 'Morado' }, { v: 'Verde lima' }] }] },
+  { id: 'squishy', k: 'Antiestrés', n: 'Squishy sorpresa', p: 10, w: 'all', img: 'img/squishy-kit.jpg', cover: 1, sec: 'p-squish' },
+  { id: 'outfit', k: 'Bebés', n: 'Muñeca bebé con muda de ropa', p: 0, w: '', sec: 'p-outfit' },
 ];
 const byId = Object.fromEntries(PRODUCTS.map(x => [x.id, x]));
 const lowest = x => x.o ? Math.min(...x.o.flatMap(g => g.v.map(v => v.p ?? x.p))) : x.p;
@@ -927,6 +818,7 @@ PRODUCTS.filter(x => x.sec).forEach(x => {
   let n = 1;
   const q = qtyBox(1, d => { n = Math.max(1, Math.min(99, n + d)); q.querySelector('output').textContent = n; });
   const add = document.createElement('button'); add.type = 'button'; add.className = 'btn wa'; add.innerHTML = waIcon + 'Agregar al pedido';
+  if (x.out) { add.disabled = true; add.textContent = 'Agotado'; }
   add.onclick = () => {
     addToCart(x, sel.join(' · '), n);
     add.classList.add('done'); add.innerHTML = waIcon + '¡Agregado! Ver pedido';
@@ -940,28 +832,38 @@ PRODUCTS.filter(x => x.sec).forEach(x => {
 /* the price list of the world on screen */
 const grid = $('#grid'), cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const play = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
-let filt = 'all';
+let cat = 'Todos';
+const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
 function renderGrid() {
   const w = document.body.dataset.world;
-  const [lo, hi] = filt === 'all' ? [0, 1e9] : filt.split('-').map(Number);
   const all = PRODUCTS.filter(x => x.p && (x.w === w || x.w === 'all'));
-  const items = all.filter(x => lowest(x) >= lo && lowest(x) <= hi).sort((a, b) => lowest(b) - lowest(a));
+  const cats = ['Todos', ...new Set(all.map(x => x.k))];
+  $('#cats').replaceChildren(...cats.map(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', c === cat);
+    b.innerHTML = c + '<span>' + (c === 'Todos' ? all.length : all.filter(x => x.k === c).length) + '</span>';
+    b.onclick = () => { cat = c; renderGrid(); }; return b;
+  }));
+  const words = plain($('#q').value).split(/\s+/).filter(Boolean), by = $('#sort').value;
+  const items = all.filter(x => (cat === 'Todos' || x.k === cat) && words.every(t => plain(x.n + ' ' + (x.c || '') + ' ' + x.k).includes(t)))
+    .sort((a, b) => by === 'menor' ? lowest(a) - lowest(b) : by === 'mayor' ? lowest(b) - lowest(a) : !!a.out - !!b.out || !!b.img - !!a.img || lowest(b) - lowest(a));
+  $('#none').hidden = items.length > 0;
   $('#gridN').textContent = all.length;
   grid.innerHTML = ''; grid.classList.toggle('rv', !!io);
   items.forEach((x, i) => {
-    const li = document.createElement('li'); li.className = 'card';
+    const li = document.createElement('li'); li.className = 'card' + (x.out ? ' out' : '');
     const ph = document.createElement(x.img ? 'button' : 'div');
     if (x.img) {
       ph.type = 'button'; ph.className = 'ph' + (x.cover ? ' cover' : ''); ph.setAttribute('aria-label', x.vid ? 'Ver el video de ' + x.n : x.sec ? 'Ver ' + x.n + ' en acción' : 'Ver la foto grande de ' + x.n);
-      ph.innerHTML = '<img src="' + x.img + '" alt="" loading="lazy">' + (x.vid ? '<span class="badge">' + play + 'Video</span>' : '');
+      ph.innerHTML = '<img src="' + x.img + '" alt="" loading="lazy">' + (x.out ? '<span class="badge off">Agotado</span>' : x.vid ? '<span class="badge">' + play + 'Video</span>' : '');
       ph.onclick = () => x.vid ? openVid(x.vid, x.s || x.n) : x.sec ? goTo(x.sec) : openImg(x.img, x.n);
     } else { ph.className = 'ph empty'; ph.innerHTML = cam + '<span>Foto pronto</span>'; }
     const cb = document.createElement('div'); cb.className = 'cb';
     cb.innerHTML = '<h3></h3>' + (x.c ? '<small>Cód. ' + x.c + '</small>' : '') + '<div class="row"><p class="amt">' + (x.o && lowest(x) !== x.p ? '<em>desde</em>' : '') + '<span>S/</span>' + lowest(x) + '</p></div>';
     cb.querySelector('h3').textContent = x.n;
     const add = document.createElement('button'); add.type = 'button'; add.className = 'add'; add.dataset.id = x.id;
-    if (x.o) { add.innerHTML = 'Elegir ' + (x.o[0].l === 'Color' ? 'color' : 'opción'); add.onclick = () => goTo(x.sec); }
+    if (x.out) { add.disabled = true; add.textContent = 'Agotado'; }
+    else if (x.o) { add.innerHTML = 'Elegir ' + (x.o[0].l === 'Color' ? 'color' : 'opción'); add.onclick = () => goTo(x.sec); }
     else add.onclick = () => { addToCart(x, '', 1); add.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 300 }); };
     $('.row', cb).appendChild(add);
     li.append(ph, cb); grid.appendChild(li);
@@ -971,14 +873,14 @@ function renderGrid() {
 }
 function markCards() {
   $$('.add[data-id]', grid).forEach(b => {
-    const x = byId[b.dataset.id]; if (x.o) return;
+    const x = byId[b.dataset.id]; if (x.o || x.out) return;
     const n = cart.filter(c => c.id === x.id).reduce((a, c) => a + c.n, 0);
     b.classList.toggle('in', n > 0);
     b.innerHTML = n ? '✓ En tu pedido: ' + n : plus + 'Agregar';
     b.setAttribute('aria-label', n ? x.n + ', ' + n + ' en tu pedido. Agregar uno más' : 'Agregar ' + x.n + ' al pedido');
   });
 }
-$$('.filters button').forEach(b => b.addEventListener('click', () => { filt = b.dataset.f; $$('.filters button').forEach(z => z.setAttribute('aria-pressed', z === b)); renderGrid(); }));
+$('#q').addEventListener('input', renderGrid); $('#sort').addEventListener('change', renderGrid);
 
 /* real videos: small reel plays muted on screen, opens big with sound */
 const vbox = $('#vbox'), vboxV = $('#vboxV');
@@ -1106,7 +1008,6 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   for (const s of stages) if (s.on && s.W) s.step(dt);
-  glass.step(dt);
   if (!reduce) for (const s of shines) { const st = fxBy[s.c.closest('[data-fx]').dataset.fx]; if (st && st.on) drawShine(s, dt); }
   if (!drag) { const base = reduce ? 0 : 60; vel += (base - vel) * (1 - Math.exp(-dt * .55)); ang += vel * dt; }
   spin.style.transform = `rotate(${ang}deg)`;
@@ -1128,11 +1029,11 @@ requestAnimationFrame(loop);
 
 /* ---------- worlds ---------- */
 const wipe = $('#wipe');
-const worldBg = { blue: '#0f2fa3', pink: '#ffd9e8' };
+const worldBg = { blue: '#0d2a8c', pink: '#fdeaf2' };
 function setWorld(w, from) {
   if (w !== 'blue' && w !== 'pink') w = 'blue';
   const apply = () => {
-    document.body.dataset.world = w; glass.clear(); renderGrid();
+    document.body.dataset.world = w; cat = 'Todos'; renderGrid();
     $$('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
     stages.forEach(s => s.size());
   };
