@@ -45,6 +45,8 @@ body[data-world=blue] .only-pink,body[data-world=pink] .only-blue{display:none!i
 .hero{position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:700}
+#h-blue .studio{padding:7% 4% 27%}#h-blue .pip{width:min(21%,150px)}
+@media (min-width:901px){#h-blue .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}#h-blue .studio{order:-1}}
 .hero h1 span{display:block;font-size:.42em;font-weight:600;color:var(--soft);letter-spacing:0;margin-bottom:10px}
 .lead{font-size:19px;color:var(--soft);max-width:30em;margin:18px 0 26px}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
@@ -110,11 +112,11 @@ body[data-world=pink] .studio.light{--st1:#ffffff;--st2:#ffd3e5}
 .duo>.reel.pick{box-shadow:0 0 0 4px #e8213a,0 0 30px rgba(232,33,58,.6);transform:scale(1.02)}
 
 /* tank arena: night stage, spotlight, perspective floor, glowing turntable in the chosen colour */
-.arena{--glow:#2fb8ff;position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:linear-gradient(#0c1d63,#050b2e 62%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -20px rgba(0,0,0,.6);transition:--glow .4s}
+.arena{--glow:#8dff2e;position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:linear-gradient(#12240a,#070d05 62%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -20px rgba(0,0,0,.6);transition:--glow .4s}
 .arena .spot{position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 40%,color-mix(in srgb,var(--glow) 38%,transparent),transparent 70%);transition:background .5s}
 .arena .grid{position:absolute;left:-30%;right:-30%;bottom:-8%;height:52%;background-image:linear-gradient(rgba(140,180,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.16) 1px,transparent 1px);background-size:46px 46px;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%);animation:roll 1.4s linear infinite}
 .arena .disc{position:absolute;left:14%;right:14%;bottom:9%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,.25) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 80%,#fff),0 0 26px 6px color-mix(in srgb,var(--glow) 65%,transparent),inset 0 0 30px color-mix(in srgb,var(--glow) 40%,transparent);transition:box-shadow .5s}
-.carbox{position:absolute;left:8%;right:8%;bottom:12%;aspect-ratio:1422/1016;animation:idle 1.6s ease-in-out infinite}
+.carbox{position:absolute;left:6%;right:6%;bottom:17%;aspect-ratio:1423/793;animation:idle 1.6s ease-in-out infinite}
 .carbox img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s,transform .5s cubic-bezier(.2,1.3,.4,1),filter .35s;filter:brightness(1.08) drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 16px color-mix(in srgb,var(--glow) 55%,transparent))}
 .arena .tag{position:absolute;left:5%;top:5%;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 14px 6px 30px;font:600 15px Outfit,sans-serif}
 .arena .tag::before{content:"";position:absolute;left:11px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow)}
@@ -331,7 +333,7 @@ footer .btn{text-decoration:none}
     </div>
     <div class="studio">
       <span class="floor"></span>
-      <div class="pwrap"><div class="kickw" id="gunKick"><img id="im-gun" src="img/gun-m416.webp" alt="Pistola 3 en 1 de hidrogel, agua y burbujas con mira y tambor" width="1301" height="1093"><canvas class="shine" data-for="im-gun"></canvas></div></div>
+      <div class="pwrap"><div class="kickw" id="gunKick"><img id="im-gun" src="img/x30-cut.webp" alt="Pistola X-30 3 en 1 de hidrogel, agua y burbujas, con mira, tambor y luces de colores" width="1112" height="590"><canvas class="shine" data-for="im-gun"></canvas></div></div>
       <figure class="pip" data-video="vid/pistola-x30.mp4" data-title="Pistola X-30 3 en 1" role="button" tabindex="0" aria-label="Ver el video real de la pistola X-30 con sonido"><video src="vid/pistola-x30.mp4" poster="img/pistola-x30.jpg" muted loop playsinline preload="metadata"></video><figcaption><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>Video real</figcaption></figure>
     </div>
   </div>
@@ -441,17 +443,17 @@ footer .btn{text-decoration:none}
   <div class="wrap">
     <div class="info">
       <h2>Carro lanza hidrogel a control remoto</h2>
-      <p>Carro de combate azul con torreta giratoria de cañón múltiple que lanza bolitas de hidrogel, y luces LED que brillan mientras dispara.</p>
-      <ul class="feat"><li>Incluye control remoto</li><li>Lanza hidrogel</li><li>Luces LED azules</li><li>Modelo ST-08</li></ul>
+      <p>Climb Tank: tanque trepador negro con verde, de llantas grandes y cañón que dispara bolitas de hidrogel de forma continua. Se maneja a control remoto de 5 canales.</p>
+      <ul class="feat"><li>Incluye control remoto</li><li>Lanza hidrogel</li><li>5 canales</li><li>Disparo continuo</li></ul>
       <div class="ctrl" style="margin-bottom:18px"><button class="btn ghost" data-burst="tank"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="currentColor"/></svg>Disparar</button></div>
     </div>
     <div class="stage" data-fx="tank"><canvas class="fx"></canvas>
       <div class="arena" id="arena">
         <span class="spot"></span><span class="grid"></span><span class="disc"></span>
         <div class="carbox" id="im-car">
-          <img src="img/car-blue.webp" alt="Carro lanza hidrogel azul y negro modelo ST-08 con torreta de cañón múltiple y luces LED" width="1422" height="1016">
+          <img src="img/tank-box.webp" alt="Carro lanza hidrogel Climb Tank negro y verde en su caja" width="1423" height="793">
         </div>
-        <span class="tag" id="carTag">Luces LED</span>
+        <span class="tag" id="carTag">Climb Tank</span>
       </div>
     </div>
   </div>
@@ -669,7 +671,7 @@ class FX {
 const img = id => document.getElementById(id);
 let mode = 'gel';
 const kick = () => { const k = img('gunKick'); k.classList.remove('kick'); void k.offsetWidth; k.classList.add('kick'); };
-const M = { gun: [.985, .275, -.06], gat: [.796, .411, -.5], axe: [.2, .04, -1.75], car: [.11, .12, Math.PI + .4] };
+const M = { gun: [.012, .345, Math.PI + .44], gat: [.796, .411, -.5], axe: [.2, .04, -1.75], car: [.17, .16, Math.PI + .4] };
 const at = (fx, id, m, extra) => Object.assign(fx.pt(img(id), m[0], m[1]), { a: m[2] }, extra);
 const sparkle = (fx, id, n) => { for (let i = 0; i < n; i++) fx.emit('tw', fx.pt(img(id), rnd(.05, .95), rnd(.05, .9)), 1); };
 const volley = (fx, n, gap, fn) => { for (let i = 0; i < n; i++) setTimeout(() => fn(i), i * gap); };
@@ -735,13 +737,13 @@ const fmt = n => 'S/ ' + (Number.isInteger(n) ? n : n.toFixed(2));
    sec: the studio section that shows it in action. vid: its real video. o: options, a price on an option overrides p.
    k: category chip. out: 1 = sold out (the card stays, greyed, and cannot be added) */
 const PRODUCTS = [
-  { id: 'x30', k: 'Lanzadores', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 105, w: 'blue', img: 'img/pistola-x30.jpg', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
-  { id: 'giratoria', k: 'Espadas', n: 'Espada giratoria con luces', p: 73, w: 'blue', img: 'img/espada-giratoria.jpg', cover: 1, sec: 'p-spin', vid: 'vid/espada-giratoria.mp4' },
-  { id: 'tank', k: 'Carros', n: 'Carro lanza hidrogel a control remoto', p: 48, w: 'blue', img: 'img/car-blue.webp', sec: 'p-tank' },
-  { id: 'gatling', k: 'Lanzadores', n: 'Gatling de agua RGB', p: 35, w: 'blue', img: 'img/water-gatling.jpg', cover: 1, sec: 'p-gatling' },
-  { id: 'hacha', k: 'Espadas', n: 'Espada hacha con luz y humo', p: 35, w: 'blue', img: 'img/axe-cut.webp', sec: 'p-axe', vid: 'vid/espada-hacha.mp4', o: [{ l: 'Color', v: [{ v: 'Azul' }, { v: 'Rojo' }] }] },
-  { id: 'laser-g', k: 'Espadas', n: 'Espada láser LED telescópica grande', p: 35, w: 'blue' },
-  { id: 'laser-c', k: 'Espadas', n: 'Espada láser LED telescópica chica', p: 31, w: 'blue' },
+  { id: 'x30', k: 'Lanzadores', n: 'Pistola X-30 3 en 1 (hidrogel, agua y burbujas)', s: 'Pistola X-30 3 en 1', p: 105, w: 'blue', img: 'img/pro-x30.webp', cover: 1, sec: 'h-blue', vid: 'vid/pistola-x30.mp4' },
+  { id: 'giratoria', k: 'Espadas', n: 'Espada giratoria con luces', p: 73, w: 'blue', img: 'img/pro-giratoria.webp', cover: 1, sec: 'p-spin', vid: 'vid/espada-giratoria.mp4' },
+  { id: 'tank', k: 'Carros', n: 'Carro lanza hidrogel a control remoto', p: 48, w: 'blue', img: 'img/pro-tank.webp', cover: 1, sec: 'p-tank' },
+  { id: 'gatling', k: 'Lanzadores', n: 'Gatling de agua RGB', p: 35, w: 'blue', img: 'img/pro-gatling.webp', cover: 1, sec: 'p-gatling' },
+  { id: 'hacha', k: 'Espadas', n: 'Espada hacha con luz y humo', p: 35, w: 'blue', img: 'img/pro-hacha.webp', cover: 1, sec: 'p-axe', vid: 'vid/espada-hacha.mp4', o: [{ l: 'Color', v: [{ v: 'Azul' }, { v: 'Rojo' }] }] },
+  { id: 'laser-g', k: 'Espadas', n: 'Espada láser LED telescópica grande', p: 35, w: 'blue', img: 'img/pro-saber.webp', cover: 1 },
+  { id: 'laser-c', k: 'Espadas', n: 'Espada láser LED telescópica chica', p: 31, w: 'blue', img: 'img/pro-saber.webp', cover: 1 },
   { id: 'friccion', k: 'Carros', n: 'Carro a fricción todoterreno', c: '819-1 · verde o rojo', p: 12, w: 'blue', img: 'img/carro-friccion.webp' },
   { id: 'dh2628b', k: 'Bebés', n: 'Bebé con biberón y basin', c: 'DH2628B', p: 92, w: 'pink' },
   { id: 'dh2628d', k: 'Bebés', n: 'Bebé con accesorios', c: 'DH2628D', p: 92, w: 'pink' },
